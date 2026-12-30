@@ -1,68 +1,194 @@
 import React from 'react';
 import {
-  Bar, BarChart, CartesianGrid, Cell, Legend, Line, LineChart, Pie, PieChart,
-  ResponsiveContainer, Tooltip, XAxis, YAxis,
+  Bar,
+  BarChart,
+  CartesianGrid,
+  Cell,
+  Legend,
+  Line,
+  LineChart,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
 } from 'recharts';
-import { Activity, AlertTriangle, ArrowUpRight, Boxes, PackageCheck, Store, TrendingUp, Users } from 'lucide-react';
+import { Sparkles, TrendingUp, AlertTriangle, ArrowLeftRight, PackageCheck } from 'lucide-react';
 import { fmtINR, fmtNum } from '../api';
 
-const COLORS = ['#6C5CE7', '#00B894', '#FF7675', '#FDCB6E', '#0984E3', '#E84393', '#00CEC9', '#A29BFE'];
-function Metric({ label, value, note, icon: Icon, onClick }: any) {
-  return <button className="kpi-card overview-ref-metric" onClick={onClick} type="button">
-    <span className="overview-ref-icon"><Icon size={17}/></span>
-    <span className="kpi-label">{label}</span><strong className="kpi-value">{value}</strong>
-    <span className="kpi-note">{note}</span>
-    <ArrowUpRight className="overview-ref-arrow" size={15}/>
-  </button>;
-}
-function PanelTitle({ title, sub, action }: any) {
-  return <div className="overview-ref-panel-title"><div><h3>{title}</h3><p>{sub}</p></div>{action}</div>;
-}
+const COLORS = ['#4f46e5', '#059669', '#d97706', '#dc2626', '#0ea5e9', '#8b5cf6'];
+
 export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab: string) => void }) {
-  if (!data) return <div className="empty-state">Loading business overview...</div>;
+  if (!data) return <div className="empty-state">Loading dashboard analytics...</div>;
   const k = data.kpis || {};
-  const suppliers = (k.suppliers_continue || 0) + (k.suppliers_review || 0) + (k.suppliers_stop || 0);
-  const trend = data.monthly_trend || [];
-  const stock = (data.stock_category_split || []).filter((x: any) => Number(x.stock_value) > 0);
-  const recent = data.recent_sales || [];
-  const stores = data.store_split || [];
-  return <div className="overview-ref-page">
-    <div className="overview-ref-heading"><div><span>RETAIL BUSINESS</span><h2>Dashboard Overview</h2><p>Your business performance at a glance.</p></div><button className="btn btn-primary" onClick={() => onNavigate('reports')}>View Reports <ArrowUpRight size={15}/></button></div>
-    {data.executive_summary && <div className="overview-ref-summary"><Activity size={18}/><div><strong>Business insight</strong><p>{data.executive_summary}</p></div></div>}
-    <div className="overview-ref-kpis">
-      <Metric label="Total Sales Revenue" value={fmtINR(k.total_revenue)} note={fmtNum(k.total_units_sold)+' units sold'} icon={TrendingUp} onClick={()=>onNavigate('sales')}/>
-      <Metric label="Monthly / Recorded Orders" value={fmtNum(k.total_units_sold)} note="Units recorded in sales data" icon={PackageCheck} onClick={()=>onNavigate('sales')}/>
-      <Metric label="Inventory Value" value={fmtINR(k.stock_value)} note={fmtNum(k.stock_units)+' units in stock'} icon={Boxes} onClick={()=>onNavigate('stock')}/>
-      <Metric label="Suppliers Evaluated" value={fmtNum(suppliers)} note={fmtNum(k.suppliers_review)+' need review'} icon={Users} onClick={()=>onNavigate('suppliers')}/>
-    </div>
-    <div className="overview-ref-main-grid">
-      <section className="card overview-ref-chart-panel">
-        <PanelTitle title="Sales Statistics" sub="Monthly revenue and gross profit from recorded sales"/>
-        {trend.length ? <div className="overview-ref-chart"><ResponsiveContainer><LineChart data={trend} margin={{top:12,right:12,left:0,bottom:2}}>
-          <CartesianGrid stroke="#eef0f5" strokeDasharray="3 4" vertical={false}/><XAxis dataKey="month" tick={{fontSize:10,fill:'#969bad'}} axisLine={false} tickLine={false}/><YAxis tick={{fontSize:10,fill:'#969bad'}} axisLine={false} tickLine={false} tickFormatter={v=>`₹${(v/100000).toFixed(0)}L`}/><Tooltip formatter={(v:any)=>fmtINR(v)}/><Legend/>
-          <Line type="monotone" dataKey="revenue" name="Revenue" stroke="#6C5CE7" strokeWidth={3} dot={false} activeDot={{r:5}}/><Line type="monotone" dataKey="gross_profit" name="Gross Profit" stroke="#00B894" strokeWidth={2.5} dot={false} activeDot={{r:4}}/>
-        </LineChart></ResponsiveContainer></div> : <div className="empty-state">Sales trend will appear when sales data is available.</div>}
-      </section>
-      <section className="card overview-ref-side-panel">
-        <PanelTitle title="Business Snapshot" sub="Operational indicators"/>
-        <div className="overview-ref-snapshot">
-          <div><span className="snapshot-icon purple"><Boxes size={17}/></span><div><small>Stock ageing over 12 months</small><strong>{fmtNum(k.aged_over_12m)} <em>units</em></strong></div></div>
-          <div><span className="snapshot-icon orange"><PackageCheck size={17}/></span><div><small>Supplier orders recommended</small><strong>{fmtNum(k.orders_count)}</strong></div></div>
-          <div><span className="snapshot-icon blue"><Store size={17}/></span><div><small>Stores in sales records</small><strong>{fmtNum(stores.length)}</strong></div></div>
-          <div><span className="snapshot-icon rose"><ArrowUpRight size={17}/></span><div><small>Inter-store transfer suggestions</small><strong>{fmtNum(k.transfers_count)}</strong></div></div>
+  const m = data.model_metrics || {};
+
+  return (
+    <div>
+      {data.executive_summary && (
+        <div className="summary-banner">
+          <Sparkles size={20} color="#4f46e5" style={{ flexShrink: 0, marginTop: 2 }} />
+          <div>
+            <strong>Executive Summary (Backend-Verified Figures)</strong>
+            <p>{data.executive_summary}</p>
+          </div>
         </div>
-        <button className="overview-ref-text-link" onClick={()=>onNavigate('actions')}>Explore recommended actions <ArrowUpRight size={14}/></button>
-      </section>
+      )}
+
+      <div className="kpi-grid">
+        <div className="kpi-card">
+          <div className="kpi-label">Total Sales Revenue</div>
+          <div className="kpi-value">{fmtINR(k.total_revenue)}</div>
+          <div className="kpi-note">{fmtNum(k.total_units_sold)} units sold</div>
+        </div>
+        <div className="kpi-card">
+          <div className="kpi-label">Avg Gross Margin</div>
+          <div className="kpi-value">{Number(k.avg_margin_pct || 0).toFixed(1)}%</div>
+          <div className="kpi-note">Baseline target: 80% (0–3m)</div>
+        </div>
+        <div className="kpi-card">
+          <div className="kpi-label">Stock Value Held</div>
+          <div className="kpi-value">{fmtINR(k.stock_value)}</div>
+          <div className="kpi-note">{fmtNum(k.stock_units)} estimated units</div>
+        </div>
+        <div className="kpi-card">
+          <div className="kpi-label">30-Day Forecast</div>
+          <div className="kpi-value">{fmtINR(k.forecast_30d_revenue)}</div>
+          <div className="kpi-note">{fmtNum(k.forecast_30d_units)} projected units</div>
+        </div>
+        <div className="kpi-card" style={{ cursor: 'pointer' }} onClick={() => onNavigate('actions')}>
+          <div className="kpi-label">Aged &gt;12m (Approval Req.)</div>
+          <div className="kpi-value" style={{ color: k.aged_over_12m > 0 ? '#dc2626' : '#059669' }}>
+            {k.aged_over_12m || 0}
+          </div>
+          <div className="kpi-note">
+            <AlertTriangle size={12} style={{ verticalAlign: 'middle', marginRight: 4 }} />
+            Cost-to-cost / loss clearance
+          </div>
+        </div>
+        <div className="kpi-card" style={{ cursor: 'pointer' }} onClick={() => onNavigate('suppliers')}>
+          <div className="kpi-label">Suppliers Rated</div>
+          <div className="kpi-value">{(k.suppliers_continue || 0) + (k.suppliers_review || 0) + (k.suppliers_stop || 0)}</div>
+          <div className="kpi-note">
+            <span style={{ color: '#059669', fontWeight: 600 }}>{k.suppliers_continue} Continue</span> ·{' '}
+            <span style={{ color: '#d97706', fontWeight: 600 }}>{k.suppliers_review} Review</span> ·{' '}
+            <span style={{ color: '#dc2626', fontWeight: 600 }}>{k.suppliers_stop} Stop</span>
+          </div>
+        </div>
+      </div>
+
+      <div className="grid-2">
+        <div className="card">
+          <div className="card-header">
+            <div>
+              <h3 className="card-title">Monthly Revenue &amp; Gross Profit</h3>
+              <p className="card-sub">Merchandise sales excluding freight &amp; charges</p>
+            </div>
+            <TrendingUp size={18} color="#4f46e5" />
+          </div>
+          <div style={{ width: '100%', height: 280 }}>
+            <ResponsiveContainer>
+              <LineChart data={data.monthly_trend || []}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                <XAxis dataKey="month" fontSize={11} />
+                <YAxis fontSize={11} tickFormatter={(v) => `₹${(v / 100000).toFixed(0)}L`} />
+                <Tooltip formatter={(v: any) => fmtINR(v)} />
+                <Legend />
+                <Line type="monotone" dataKey="revenue" name="Revenue" stroke="#4f46e5" strokeWidth={2.5} dot={false} />
+                <Line type="monotone" dataKey="gross_profit" name="Gross Profit" stroke="#059669" strokeWidth={2} dot={false} />
+              </LineChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+
+        <div className="card">
+          <div className="card-header">
+            <div>
+              <h3 className="card-title">Liquidation Stock Value by Age Tier</h3>
+              <p className="card-sub">80% base down to ≤0% after 12 months</p>
+            </div>
+            <button className="btn btn-sm" onClick={() => onNavigate('actions')}>Open Liquidation</button>
+          </div>
+          <div style={{ width: '100%', height: 280 }}>
+            <ResponsiveContainer>
+              <BarChart data={data.liquidation_buckets || []}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                <XAxis dataKey="age_bucket" fontSize={10.5} />
+                <YAxis fontSize={11} tickFormatter={(v) => `₹${(v / 100000).toFixed(0)}L`} />
+                <Tooltip formatter={(v: any) => fmtINR(v)} />
+                <Bar dataKey="stock_value" name="Stock Value" radius={[6, 6, 0, 0]}>
+                  {(data.liquidation_buckets || []).map((_: any, i: number) => (
+                    <Cell key={i} fill={COLORS[i % COLORS.length]} />
+                  ))}
+                </Bar>
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+      </div>
+
+      <div className="grid-2">
+        <div className="card">
+          <div className="card-header">
+            <div>
+              <h3 className="card-title">Revenue by Store</h3>
+              <p className="card-sub">Normalized from Company/Branch identifiers</p>
+            </div>
+          </div>
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Store</th>
+                  <th>Units Sold</th>
+                  <th>Revenue</th>
+                  <th>Avg Margin %</th>
+                </tr>
+              </thead>
+              <tbody>
+                {(data.store_split || []).map((s: any) => (
+                  <tr key={s.store}>
+                    <td><strong>{s.store}</strong></td>
+                    <td>{fmtNum(s.units)}</td>
+                    <td>{fmtINR(s.revenue)}</td>
+                    <td><span className="badge badge-indigo">{Number(s.avg_margin || 0).toFixed(1)}%</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div className="card">
+          <div className="card-header">
+            <div>
+              <h3 className="card-title">Forecast Model &amp; Quick Actions</h3>
+              <p className="card-sub">{m.model_type || 'Not trained yet'} · Version {m.model_version || '—'}</p>
+            </div>
+            <button className="btn btn-sm btn-primary" onClick={() => onNavigate('forecast')}>View Forecast</button>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+            <div style={{ padding: 12, background: '#f8fafc', borderRadius: 8, border: '1px solid #e2e8f0' }}>
+              <div style={{ fontSize: 11, color: '#64748b', fontWeight: 600 }}>TRANSFERS RECOMMENDED</div>
+              <div style={{ fontSize: 20, fontWeight: 800, marginTop: 4 }}>
+                <ArrowLeftRight size={16} color="#4f46e5" style={{ marginRight: 6 }} />
+                {k.transfers_count || 0}
+              </div>
+            </div>
+            <div style={{ padding: 12, background: '#f8fafc', borderRadius: 8, border: '1px solid #e2e8f0' }}>
+              <div style={{ fontSize: 11, color: '#64748b', fontWeight: 600 }}>SUPPLIER ORDERS</div>
+              <div style={{ fontSize: 20, fontWeight: 800, marginTop: 4 }}>
+                <PackageCheck size={16} color="#059669" style={{ marginRight: 6 }} />
+                {k.orders_count || 0}
+              </div>
+            </div>
+          </div>
+          <div style={{ marginTop: 12, fontSize: 12.5, color: '#475569' }}>
+            Anchor date: <strong>{m.forecast_anchor_date || '—'}</strong> · Store-product pairs:{' '}
+            <strong>{m.store_product_pairs || 0}</strong> · Holdout MAE:{' '}
+            <strong>{m.metrics_lightgbm?.mae ?? '—'}</strong>
+          </div>
+        </div>
+      </div>
     </div>
-    <div className="overview-ref-bottom-grid">
-      <section className="card">
-        <PanelTitle title="Inventory by Category" sub="Current stock value distribution"/>
-        {stock.length ? <div className="overview-ref-donut-row"><div className="overview-ref-donut"><ResponsiveContainer><PieChart><Pie data={stock} dataKey="stock_value" nameKey="category" innerRadius={54} outerRadius={82} paddingAngle={3}>{stock.map((_:any,i:number)=><Cell key={i} fill={COLORS[i%COLORS.length]}/>)}</Pie><Tooltip formatter={(v:any)=>fmtINR(v)}/></PieChart></ResponsiveContainer></div><div className="overview-ref-legend">{stock.slice(0,6).map((x:any,i:number)=><div key={x.category}><span><i style={{background:COLORS[i%COLORS.length]}}/>{x.category}</span><b>{fmtINR(x.stock_value)}</b></div>)}</div></div> : <div className="empty-state">Inventory category data is not available.</div>}
-      </section>
-      <section className="card overview-ref-recent">
-        <PanelTitle title="Recent Sales" sub="Latest records available in the sales dataset" action={<button className="btn btn-sm" onClick={()=>onNavigate('sales')}>See all</button>}/>
-        {recent.length ? <div className="table-wrap"><table><thead><tr><th>Product</th><th>Store</th><th>Qty</th><th>Revenue</th></tr></thead><tbody>{recent.slice(0,7).map((r:any,i:number)=><tr key={i}><td><strong>{r.product || '—'}</strong><small className="overview-ref-date">{r.date || ''}</small></td><td>{r.store || '—'}</td><td>{fmtNum(r.qty)}</td><td><strong>{fmtINR(r.revenue)}</strong></td></tr>)}</tbody></table></div> : <div className="empty-state">Recent sales will appear when sales data is available.</div>}
-      </section>
-    </div>
-  </div>;
+  );
 }
