@@ -297,6 +297,10 @@ export function InwardPaymentsTab() {
               </p>
             </div>
           </div>
+          <div className="data-chart-grid">
+            <section className="data-chart-card"><h3 className="data-chart-title">Payment Status</h3><div className="data-chart-wrap"><ResponsiveContainer width="100%" height="100%"><PieChart><Pie data={[{name:'Paid',value:Number(payData.summary?.paid_count||0)},{name:'Unpaid',value:Number(payData.summary?.unpaid_count||0)}]} dataKey="value" nameKey="name" innerRadius={48} outerRadius={78} paddingAngle={4}><Cell fill="#a78bfa"/><Cell fill="#e879f9"/></Pie><Tooltip {...chartTooltip}/><Legend/></PieChart></ResponsiveContainer></div></section>
+            <section className="data-chart-card"><h3 className="data-chart-title">Payment Due Overview</h3><div className="data-chart-wrap"><ResponsiveContainer width="100%" height="100%"><BarChart data={[{type:'Overdue',amount:Number(payData.summary?.overdue_amount||0)},{type:'Due ≤30d',amount:Number(payData.summary?.due_30_amount||0)}]}><CartesianGrid stroke="rgba(196,181,253,.13)" vertical={false}/><XAxis dataKey="type" tick={{fill:'#c4b5fd',fontSize:10}}/><YAxis tick={{fill:'#c4b5fd',fontSize:10}}/><Tooltip {...chartTooltip}/><Bar dataKey="amount" name="Amount" fill="#c084fc" radius={[6,6,0,0]}/></BarChart></ResponsiveContainer></div></section>
+          </div>
           <div className="kpi-grid" style={{ marginBottom: 14 }}>
             <div className="kpi-card">
               <div className="kpi-label">Total Inward Bills</div>
@@ -363,6 +367,10 @@ export function InwardPaymentsTab() {
 
       {subTab === 'inward' && (
         <div className="card">
+          <div className="data-chart-grid">
+            <section className="data-chart-card"><h3 className="data-chart-title">Inward Cost by Store</h3><div className="data-chart-wrap"><ResponsiveContainer width="100%" height="100%"><BarChart data={Object.values((iwData.rows||[]).reduce((a:any,r:any)=>{const k=r.store||'Unknown';a[k]=a[k]||{store:k,cost:0};a[k].cost+=Number(r.total_cost||0);return a;},{}))}><CartesianGrid stroke="rgba(196,181,253,.13)" vertical={false}/><XAxis dataKey="store" tick={{fill:'#c4b5fd',fontSize:10}}/><YAxis tick={{fill:'#c4b5fd',fontSize:10}}/><Tooltip {...chartTooltip}/><Bar dataKey="cost" name="Inward Cost" fill="#818cf8" radius={[6,6,0,0]}/></BarChart></ResponsiveContainer></div></section>
+            <section className="data-chart-card"><h3 className="data-chart-title">Inward Record Mix</h3><div className="data-chart-wrap"><ResponsiveContainer width="100%" height="100%"><PieChart><Pie data={[{name:'Transfers',value:Number(iwData.transfer_count||0)},{name:'Charges',value:Number(iwData.charge_count||0)},{name:'Merchandise',value:Math.max(0,(iwData.rows||[]).length-Number(iwData.transfer_count||0)-Number(iwData.charge_count||0))}]} dataKey="value" nameKey="name" innerRadius={48} outerRadius={78} paddingAngle={4}><Cell fill="#a78bfa"/><Cell fill="#e879f9"/><Cell fill="#60a5fa"/></Pie><Tooltip {...chartTooltip}/><Legend/></PieChart></ResponsiveContainer></div></section>
+          </div>
           <div className="filter-bar">
             <input className="input" placeholder="Search inward no, supplier, product..." value={search} onChange={(e) => setSearch(e.target.value)} />
             <label style={{ fontSize: 13, display: 'flex', alignItems: 'center', gap: 6 }}>
