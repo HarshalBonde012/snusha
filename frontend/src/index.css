@@ -1504,3 +1504,26 @@ body{margin:0!important}
  -webkit-backdrop-filter:none!important;
 }
 .main-area,.content{background:transparent!important}
+
+
+/* Colourful iridescent top-edge highlights on all glass containers */
+.card::before,.kpi-card::before,.overview-ref-metric::before,
+.product-card::before,.table-wrap::before,.summary-banner::before,
+.step-card::before,.domain-page .card::before,.sales-page .card::before,
+.domain-chart-grid>.card::before,.sales-chart-grid>.card::before{
+ content:"";
+ position:absolute;
+ top:0;left:18px;right:18px;
+ height:3px!important;
+ border-radius:0 0 8px 8px;
+ background:linear-gradient(90deg,
+  rgba(108,92,231,.08) 0%,
+  #8b5cf6 16%,
+  #38bdf8 34%,
+  #2dd4bf 52%,
+  #fbbf24 70%,
+  #fb7185 86%,
+  rgba(236,72,153,.08) 100%)!important;
+ opacity:.95!important;
+ pointer-events:none;
+}
