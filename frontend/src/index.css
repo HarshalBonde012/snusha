@@ -971,3 +971,94 @@ tr:hover td { background: #fcf8f5; }
   .topbar-actions .btn-sm { padding: 7px 9px; }
   .content { padding: 16px 12px 30px; }
 }
+
+
+/* SNUSHA — clean commerce dashboard reference layout */
+:root {
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --surface-alt: #f8f9fc;
+  --sidebar: #ffffff;
+  --sidebar-hover: #f2f4ff;
+  --text: #20243a;
+  --text-muted: #858ba0;
+  --border: #edf0f5;
+  --accent: #5148e5;
+  --accent-hover: #4038ca;
+  --accent-soft: #eeedff;
+  --radius: 13px;
+  --shadow: 0 3px 16px rgba(35, 43, 78, .045);
+}
+body { background:#f6f7fb; color:#20243a; }
+.app-shell { background:#f6f7fb; }
+.sidebar {
+  width:232px; min-width:232px; padding:20px 13px 15px;
+  background:#fff; border-right:1px solid #edf0f5; box-shadow:none;
+}
+.brand { padding:3px 9px 21px; margin-bottom:10px; border-bottom:1px solid #f0f1f5; }
+.brand-badge { background:linear-gradient(145deg,#625af2,#453bd4); border-radius:10px; box-shadow:0 4px 10px #5148e52b; }
+.brand h1 { color:#272b40; letter-spacing:.02em; }
+.brand span { color:#9298aa; }
+.nav-section { color:#a0a5b4; padding:16px 12px 6px; letter-spacing:.1em; }
+.nav-item { color:#858a9b; border-radius:9px; min-height:39px; padding:9px 11px; gap:10px; font-size:12.5px; }
+.nav-item:hover { background:#f5f6fc; color:#5148e5; }
+.nav-item.active { color:#5148e5; background:#efefff; border-color:transparent; box-shadow:inset 3px 0 0 #5148e5; }
+.sidebar-footer { color:#8b91a3; border-top:1px solid #f0f1f5; }
+.main-area { min-width:0; }
+.topbar {
+  min-height:76px; padding:12px 26px; background:#fff; border-bottom:1px solid #edf0f5;
+  box-shadow:none; gap:20px;
+}
+.topbar-title .eyebrow { color:#969caf; font-size:9px; letter-spacing:.12em; }
+.topbar-title h2 { color:#24283d; font-size:18px; }
+.topbar-title p { color:#969bad; font-size:11px; }
+.topbar-search { background:#fafbfe; border-color:#eceef4; border-radius:8px; height:36px; }
+.icon-action { border-color:#eceef4; color:#737990; border-radius:9px; }
+.content { max-width:1680px; padding:22px 26px 40px; }
+.card,.kpi-card,.product-card { border:1px solid #edf0f5; border-radius:13px; box-shadow:0 3px 15px rgba(35,43,78,.035); }
+.card { padding:17px 18px; }
+.card-title { color:#292d42; font-size:14px; }
+.card-sub { color:#969bad; font-size:11px; }
+.kpi-card { padding:15px 16px; }
+.kpi-label { color:#8e94a7; font-size:10.5px; letter-spacing:.035em; }
+.kpi-value { color:#24283d; font-size:23px; }
+.kpi-note { color:#9a9fb0; }
+.summary-banner { background:#f3f2ff; border-color:#e6e4ff; }
+.summary-banner strong { color:#5148e5; }
+.summary-banner p { color:#555b72; }
+.input,.select { border-color:#e9ebf2; border-radius:8px; }
+.tabs { background:#f7f8fc; border-color:#edf0f5; }
+.tab-btn.active { color:#5148e5; }
+th { background:#fafbfe; color:#858ba0; border-bottom-color:#edf0f5; }
+td { border-bottom-color:#f1f2f6; }
+tr:hover td { background:#fafbff; }
+.badge-indigo { background:#efefff; color:#5148e5; }
+.overview-intro { padding:18px 20px; border-color:#edf0f5; border-radius:13px; background:#fff; box-shadow:var(--shadow); }
+.overview-eyebrow { color:#8b88c8; }
+.overview-intro h3 { color:#282c42; font-size:20px; }
+.overview-intro p { color:#9297a8; }
+.overview-intro-icon { background:#5148e5; box-shadow:0 6px 15px #5148e52b; }
+.overview-section-heading h3 { color:#292d42; font-size:15px; }
+.overview-section-heading p { color:#969bad; }
+.overview-metric-top { color:#7d7ae1; }
+.overview-metric .kpi-value { color:#24283d; }
+.overview-alert-line { background:#fff8ef; color:#a56c37; }
+.overview-action-stats > div { background:#fafbfe; border-color:#edf0f5; }
+.overview-action-stats strong { color:#5148e5; }
+.overview-model-details strong { color:#34384e; }
+.overview-link-btn { color:#5148e5; }
+.sales-overview-heading .card-title,.domain-heading h3 { color:#292d42; }
+.sales-legend-item,.sales-legend-item strong { color:#737990; }
+@media (max-width:900px) {
+  .sidebar { width:210px; min-width:210px; }
+  .topbar { padding:13px 18px; }
+  .content { padding:18px; }
+}
+@media (max-width:680px) {
+  .app-shell { display:block; }
+  .sidebar { width:100%; min-width:0; height:auto; max-height:none; padding:10px; }
+  .sidebar > .nav-section { display:none; }
+  .sidebar > button.nav-item { display:inline-flex; width:auto; margin:2px; padding:8px 9px; }
+  .topbar { position:relative; padding:13px 15px; }
+  .content { padding:14px 11px 28px; }
+}
