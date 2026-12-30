@@ -1,6 +1,10 @@
 import React, { useEffect, useState } from 'react';
+import { Bar, BarChart, CartesianGrid, Cell, Legend, Line, LineChart, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { UploadCloud, Play, CheckCircle2, RefreshCw } from 'lucide-react';
 import { apiGet, apiPost, apiUpload, fmtINR, fmtNum } from '../api';
+
+const CHART_COLORS = ['#a78bfa', '#c084fc', '#818cf8', '#e879f9', '#60a5fa', '#f0abfc'];
+const chartTooltip = { contentStyle: { background: 'rgba(24, 20, 38, .96)', border: '1px solid rgba(192,132,252,.28)', borderRadius: 12, color: '#f5f3ff' }, itemStyle: { color: '#e9d5ff' } };
 
 export function PipelineTab({ onPipelineComplete }: { onPipelineComplete: () => void }) {
   const [status, setStatus] = useState<any>(null);
@@ -187,6 +191,10 @@ export function SalesTab() {
             {fmtNum(data.total_rows)} records · Revenue {fmtINR(data.summary?.total_revenue)} · Qty {fmtNum(data.summary?.total_qty)} · Avg Margin {data.summary?.avg_margin_pct || 0}%
           </p>
         </div>
+      </div>
+      <div className="data-chart-grid">
+        <section className="data-chart-card"><h3 className="data-chart-title">Revenue Trend</h3><div className="data-chart-wrap"><ResponsiveContainer width="100%" height="100%"><LineChart data={Object.values((data.rows || []).reduce((a: any, r: any) => { const k = String(r.date || 'Unknown').slice(0, 10); a[k] = a[k] || { period: k, revenue: 0 }; a[k].revenue += Number(r.revenue || 0); return a; }, {})).sort((a: any, b: any) => a.period.localeCompare(b.period))}><CartesianGrid stroke="rgba(196,181,253,.13)" vertical={false}/><XAxis dataKey="period" tick={{ fill: '#c4b5fd', fontSize: 10 }}/><YAxis tick={{ fill: '#c4b5fd', fontSize: 10 }}/><Tooltip {...chartTooltip}/><Line type="monotone" dataKey="revenue" name="Revenue" stroke="#c084fc" strokeWidth={3} dot={false}/></LineChart></ResponsiveContainer></div></section>
+        <section className="data-chart-card"><h3 className="data-chart-title">Revenue by Category</h3><div className="data-chart-wrap"><ResponsiveContainer width="100%" height="100%"><BarChart data={Object.values((data.rows || []).reduce((a: any, r: any) => { const k = r.category || 'Other'; a[k] = a[k] || { category: k, revenue: 0 }; a[k].revenue += Number(r.revenue || 0); return a; }, {})).sort((a: any, b: any) => b.revenue-a.revenue).slice(0,8)}><CartesianGrid stroke="rgba(196,181,253,.13)" vertical={false}/><XAxis dataKey="category" tick={{ fill: '#c4b5fd', fontSize: 10 }}/><YAxis tick={{ fill: '#c4b5fd', fontSize: 10 }}/><Tooltip {...chartTooltip}/><Bar dataKey="revenue" name="Revenue" fill="#a78bfa" radius={[6,6,0,0]}/></BarChart></ResponsiveContainer></div></section>
       </div>
       <div className="filter-bar">
         <input className="input" placeholder="Search product, supplier, bill..." value={search} onChange={(e) => setSearch(e.target.value)} />
@@ -430,6 +438,10 @@ export function StockTab() {
         ))}
       </div>
 
+      <div className="data-chart-grid">
+        <section className="data-chart-card"><h3 className="data-chart-title">Stock Value by Store</h3><div className="data-chart-wrap"><ResponsiveContainer width="100%" height="100%"><BarChart data={data.by_store || []}><CartesianGrid stroke="rgba(196,181,253,.13)" vertical={false}/><XAxis dataKey="store" tick={{ fill: '#c4b5fd', fontSize: 10 }}/><YAxis tick={{ fill: '#c4b5fd', fontSize: 10 }}/><Tooltip {...chartTooltip}/><Bar dataKey="stock_value" name="Stock Value" fill="#c084fc" radius={[6,6,0,0]}/></BarChart></ResponsiveContainer></div></section>
+        <section className="data-chart-card"><h3 className="data-chart-title">Stock Ageing</h3><div className="data-chart-wrap"><ResponsiveContainer width="100%" height="100%"><BarChart data={Object.values((data.rows || []).reduce((a: any, r: any) => { const age=Number(r.stock_age_months || 0); const k=age<=3?'0–3m':age<=6?'4–6m':age<=12?'7–12m':'12m+'; a[k]=a[k]||{age:k,units:0}; a[k].units+=Number(r.stock_on_hand||0); return a; }, {}))}><CartesianGrid stroke="rgba(196,181,253,.13)" vertical={false}/><XAxis dataKey="age" tick={{ fill: '#c4b5fd', fontSize: 10 }}/><YAxis tick={{ fill: '#c4b5fd', fontSize: 10 }}/><Tooltip {...chartTooltip}/><Bar dataKey="units" name="Units" fill="#818cf8" radius={[6,6,0,0]}/></BarChart></ResponsiveContainer></div></section>
+      </div>
       <div className="card">
         <div className="filter-bar">
           <input className="input" placeholder="Search product or supplier..." value={search} onChange={(e) => setSearch(e.target.value)} />
