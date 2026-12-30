@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { Image as ImageIcon, MapPin, Building2, Edit3, Check, X } from 'lucide-react';
+import { Image as ImageIcon, MapPin, Building2, Edit3, Check, X, Users, Package } from 'lucide-react';
+import { Bar, BarChart, CartesianGrid, Cell, Legend, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { apiGet, apiPatch, fmtINR, fmtNum } from '../api';
 
 export function SuppliersTab() {
@@ -29,9 +30,15 @@ export function SuppliersTab() {
     load();
   };
 
+  const supplierChart = [
+    { name: 'Continue', count: data.summary?.continue_count || 0 },
+    { name: 'Review', count: data.summary?.review_count || 0 },
+    { name: 'Stop', count: data.summary?.stop_count || 0 },
+  ];
   return (
-    <div>
-      <div className="kpi-grid">
+    <div className="domain-page">
+      <div className="domain-heading"><div><h3>Supplier Performance Overview</h3><p>Supplier score, recommendation distribution and operational reliability</p></div><span className="badge badge-indigo">Supplier Analytics</span></div>
+      <div className="kpi-grid domain-kpis">
         <div className="kpi-card">
           <div className="kpi-label">Total Suppliers</div>
           <div className="kpi-value">{data.summary?.total || 0}</div>
@@ -54,6 +61,10 @@ export function SuppliersTab() {
         </div>
       </div>
 
+      <div className="grid-2 domain-chart-grid">
+        <div className="card"><div className="card-header"><div><h3 className="card-title">Supplier Recommendation Mix</h3><p className="card-sub">Continue, review and stop distribution</p></div></div><div style={{height:260}}><ResponsiveContainer><PieChart><Pie data={supplierChart} dataKey="count" nameKey="name" innerRadius={62} outerRadius={96} paddingAngle={3}>{supplierChart.map((_:any,i:number)=><Cell key={i} fill={['#63866e','#c18b55','#a85b63'][i]}/>)}</Pie><Tooltip/><Legend/></PieChart></ResponsiveContainer></div></div>
+        <div className="card"><div className="card-header"><div><h3 className="card-title">Supplier Score Distribution</h3><p className="card-sub">Scores from the current supplier dataset</p></div></div><div style={{height:260}}><ResponsiveContainer><BarChart data={(data.rows || []).slice(0,30)}><CartesianGrid strokeDasharray="3 3" stroke="#eee4dd"/><XAxis dataKey="supplier" hide/><YAxis domain={[0,100]}/><Tooltip labelFormatter={(_:any,p:any)=>p?.[0]?.payload?.supplier || ''}/><Bar dataKey="supplier_score" name="Supplier Score" fill="#542d38" radius={[5,5,0,0]}/></BarChart></ResponsiveContainer></div></div>
+      </div>
       <div className="card">
         <div className="card-header">
           <div>
@@ -159,8 +170,20 @@ export function ProductsTab() {
     load();
   };
 
+  const productSummary = data.summary || {};
   return (
-    <div>
+    <div className="domain-page">
+      <div className="domain-heading"><div><h3>Product Catalogue Overview</h3><p>Catalogue size, sales contribution and category performance</p></div><span className="badge badge-indigo">Product Analytics</span></div>
+      <div className="kpi-grid domain-kpis">
+        <div className="kpi-card"><div className="kpi-label">Total Products</div><div className="kpi-value">{fmtNum(productSummary.total_products)}</div><div className="kpi-note">Unique products in catalogue</div></div>
+        <div className="kpi-card"><div className="kpi-label">Categories</div><div className="kpi-value">{fmtNum(productSummary.total_categories)}</div><div className="kpi-note">Distinct product categories</div></div>
+        <div className="kpi-card"><div className="kpi-label">Total Units Sold</div><div className="kpi-value">{fmtNum(productSummary.total_sold_qty)}</div><div className="kpi-note">Product catalogue sales quantity</div></div>
+        <div className="kpi-card"><div className="kpi-label">Product Revenue</div><div className="kpi-value">{fmtINR(productSummary.total_revenue)}</div><div className="kpi-note">Revenue attributed to catalogue products</div></div>
+      </div>
+      <div className="grid-2 domain-chart-grid">
+        <div className="card"><div className="card-header"><div><h3 className="card-title">Product Revenue by Category</h3><p className="card-sub">Revenue contribution from catalogue products</p></div></div><div style={{height:270}}><ResponsiveContainer><BarChart data={data.category_summary || []}><CartesianGrid strokeDasharray="3 3" stroke="#eee4dd"/><XAxis dataKey="category" fontSize={10}/><YAxis fontSize={11} tickFormatter={(v)=>`₹${(v/100000).toFixed(0)}L`}/><Tooltip formatter={(v:any)=>fmtINR(v)}/><Bar dataKey="revenue" name="Revenue" fill="#542d38" radius={[6,6,0,0]}/></BarChart></ResponsiveContainer></div></div>
+        <div className="card"><div className="card-header"><div><h3 className="card-title">Products by Category</h3><p className="card-sub">Number of catalogue products in each category</p></div></div><div style={{height:270}}><ResponsiveContainer><PieChart><Pie data={data.category_summary || []} dataKey="products" nameKey="category" innerRadius={60} outerRadius={95} paddingAngle={3}>{(data.category_summary || []).map((_:any,i:number)=><Cell key={i} fill={['#542d38','#bd8c79','#d8b99f','#8e6670','#a88c79','#c49a7a'][i%6]}/>)}</Pie><Tooltip/><Legend/></PieChart></ResponsiveContainer></div></div>
+      </div>
       <div className="card" style={{ marginBottom: 16 }}>
         <div className="filter-bar" style={{ marginBottom: 0 }}>
           <input className="input" placeholder="Search product, supplier, city, theme..." value={search} onChange={(e) => setSearch(e.target.value)} style={{ minWidth: 260 }} />
