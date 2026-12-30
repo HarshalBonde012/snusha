@@ -1527,3 +1527,32 @@ body{margin:0!important}
  opacity:.95!important;
  pointer-events:none;
 }
+
+
+/* FIX WASHED-OUT PANELS + RESTORE VISIBLE RAINBOW GLASS EDGE */
+.card,.kpi-card,.overview-ref-metric,.overview-ref-summary,.product-card,
+.table-wrap,.summary-banner,.step-card,.domain-page .card,.sales-page .card,
+.domain-chart-grid>.card,.sales-chart-grid>.card{
+ background:rgba(255,255,255,.52)!important;
+ border:1px solid rgba(255,255,255,.88)!important;
+ color:#303247!important;
+ box-shadow:0 16px 38px rgba(45,55,100,.10),inset 0 1px 0 rgba(255,255,255,.96)!important;
+ backdrop-filter:blur(24px) saturate(175%)!important;
+ -webkit-backdrop-filter:blur(24px) saturate(175%)!important;
+}
+.card::before,.kpi-card::before,.overview-ref-metric::before,
+.product-card::before,.table-wrap::before,.summary-banner::before,
+.step-card::before,.domain-page .card::before,.sales-page .card::before,
+.domain-chart-grid>.card::before,.sales-chart-grid>.card::before{
+ content:""!important;
+ position:absolute!important;top:0!important;left:0!important;right:0!important;
+ height:3px!important;border-radius:22px 22px 0 0!important;
+ background:linear-gradient(90deg,#8b5cf6 0%,#38bdf8 22%,#2dd4bf 43%,#fbbf24 64%,#fb7185 82%,#c084fc 100%)!important;
+ opacity:1!important;pointer-events:none!important;z-index:3!important;
+}
+.card::after,.kpi-card::after,.overview-ref-metric::after,.product-card::after{
+ opacity:.55!important;
+}
+.table-wrap th{background:rgba(235,235,247,.78)!important;color:#55576d!important}
+.table-wrap td{color:#45475b!important}
+.card p,.card span,.card label,.kpi-note,.overview-ref-summary{color:inherit}
