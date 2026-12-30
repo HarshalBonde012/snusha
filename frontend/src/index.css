@@ -1698,3 +1698,15 @@ body{margin:0!important}
     radial-gradient(ellipse at 88% 76%, rgba(78,49,126,.26) 0%, transparent 46%),
     linear-gradient(135deg, #100d17 0%, #191323 48%, #110e1a 100%) !important;
 }
+
+/* Topbar: remove the coloured fill and keep only the slim coloured top rim */
+.topbar{
+  background:rgba(255,255,255,.24)!important;
+  border:1px solid rgba(255,255,255,.58)!important;
+  box-shadow:0 8px 24px rgba(43,53,130,.045),inset 0 1px 0 rgba(255,255,255,.55)!important;
+}
+:root[data-theme="dark"] .topbar{
+  background:rgba(255,255,255,.035)!important;
+  border:1px solid rgba(255,255,255,.10)!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.06)!important;
+}
