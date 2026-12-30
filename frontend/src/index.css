@@ -1288,3 +1288,42 @@ tr:hover td{background:rgba(237,236,255,.48)}
 .recharts-default-legend{padding-top:8px!important}
 .recharts-legend-item-text{font-weight:600}
 @media(max-width:760px){.sidebar,.topbar{backdrop-filter:blur(18px)}}
+
+
+/* Stronger glass surfaces for every dashboard content container */
+:root{
+ --snusha-glass-fill:rgba(255,255,255,.34);
+ --snusha-glass-line:rgba(255,255,255,.82);
+ --snusha-glass-depth:0 18px 42px rgba(55,65,115,.10),0 4px 14px rgba(90,100,160,.06),inset 0 1px 0 rgba(255,255,255,.92);
+}
+.card,.card.sales-chart-card,.card.sales-ledger-card,.kpi-card,.overview-ref-metric,
+.overview-ref-summary,.product-card,.table-wrap,.summary-banner,.step-card,
+.domain-page .card,.sales-page .card,.domain-chart-grid>.card,.sales-chart-grid>.card{
+ background:var(--snusha-glass-fill)!important;
+ border:1px solid var(--snusha-glass-line)!important;
+ box-shadow:var(--snusha-glass-depth)!important;
+ backdrop-filter:blur(22px) saturate(175%)!important;
+ -webkit-backdrop-filter:blur(22px) saturate(175%)!important;
+}
+.kpi-card,.overview-ref-metric{
+ background:rgba(255,255,255,.30)!important;
+ border-radius:20px!important;
+}
+.card,.sales-chart-card,.sales-ledger-card,.domain-chart-grid>.card,.sales-chart-grid>.card{
+ border-radius:22px!important;
+}
+.table-wrap{overflow:hidden;border-radius:16px!important}
+.summary-banner{background:rgba(255,255,255,.28)!important}
+.step-card{background:rgba(255,255,255,.30)!important}
+.card::after,.kpi-card::after,.overview-ref-metric::after,.product-card::after{
+ content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ background:linear-gradient(125deg,rgba(255,255,255,.34),transparent 34%,transparent 70%,rgba(255,255,255,.10));
+}
+.card:hover,.kpi-card:hover,.overview-ref-metric:hover,.product-card:hover{
+ background:rgba(255,255,255,.44)!important;
+ box-shadow:0 24px 54px rgba(55,65,115,.14),0 7px 20px rgba(108,92,231,.09),inset 0 1px 0 rgba(255,255,255,.98)!important;
+}
+.card-header,.card-title,.card-sub,.kpi-label,.kpi-value,.kpi-note,.overview-ref-panel-title,
+.sales-category-legend,.sales-legend-item,.overview-ref-legend,.table-wrap table{
+ position:relative;z-index:1;
+}
