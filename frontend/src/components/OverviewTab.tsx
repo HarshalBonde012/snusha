@@ -28,7 +28,7 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
   const k = data.kpis || {};
   const m = data.model_metrics || {};
   const suppliersTotal = (k.suppliers_continue || 0) + (k.suppliers_review || 0) + (k.suppliers_stop || 0);
-  const categoryData = (data.category_split || []).filter((x: any) => Number(x.revenue) > 0);
+  const stockCategoryData = (data.stock_category_split || []).filter((x: any) => Number(x.stock_value) > 0);
   const storeData = data.store_split || [];
   const actionsTotal = (k.transfers_count || 0) + (k.orders_count || 0);
 
@@ -76,11 +76,11 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
           </div>
         </div>
         <div className="card">
-          <div className="card-header"><div><h3 className="card-title">Sales Contribution by Category</h3><p className="card-sub">Revenue distribution across categories</p></div></div>
-          {categoryData.length ? <div className="overview-category-layout">
-            <div style={{ width: '100%', height: 230 }}><ResponsiveContainer><PieChart><Pie data={categoryData} dataKey="revenue" nameKey="category" innerRadius={55} outerRadius={88} paddingAngle={3}>{categoryData.map((_: any, i: number) => <Cell key={i} fill={PIE_COLORS[i % PIE_COLORS.length]} />)}</Pie><Tooltip formatter={(v: any) => fmtINR(v)} /></PieChart></ResponsiveContainer></div>
-            <div className="overview-category-list">{categoryData.slice(0, 7).map((item: any, i: number) => <div className="overview-category-row" key={item.category}><span><i style={{ background: PIE_COLORS[i % PIE_COLORS.length] }} />{item.category}</span><strong>{fmtINR(item.revenue)}</strong></div>)}</div>
-          </div> : <div className="empty-state">Category distribution will appear when sales data is available.</div>}
+          <div className="card-header"><div><h3 className="card-title">Inventory Value by Category</h3><p className="card-sub">Stock valuation across product categories</p></div></div>
+          {stockCategoryData.length ? <div className="overview-category-layout">
+            <div style={{ width: '100%', height: 230 }}><ResponsiveContainer><PieChart><Pie data={stockCategoryData} dataKey="stock_value" nameKey="category" innerRadius={55} outerRadius={88} paddingAngle={3}>{stockCategoryData.map((_: any, i: number) => <Cell key={i} fill={PIE_COLORS[i % PIE_COLORS.length]} />)}</Pie><Tooltip formatter={(v: any) => fmtINR(v)} /></PieChart></ResponsiveContainer></div>
+            <div className="overview-category-list">{stockCategoryData.slice(0, 7).map((item: any, i: number) => <div className="overview-category-row" key={item.category}><span><i style={{ background: PIE_COLORS[i % PIE_COLORS.length] }} />{item.category}</span><strong>{fmtINR(item.stock_value)}</strong></div>)}</div>
+          </div> : <div className="empty-state">Category-wise inventory valuation will appear when stock data is available.</div>}
         </div>
       </div>
 
