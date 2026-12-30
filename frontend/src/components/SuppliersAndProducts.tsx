@@ -1,6 +1,10 @@
 import React, { useEffect, useState } from 'react';
+import { Bar, BarChart, CartesianGrid, Cell, Legend, Line, LineChart, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { Image as ImageIcon, MapPin, Building2, Edit3, Check, X } from 'lucide-react';
 import { apiGet, apiPatch, fmtINR, fmtNum } from '../api';
+
+const CHART_COLORS = ['#a78bfa', '#c084fc', '#818cf8', '#e879f9', '#60a5fa', '#f0abfc'];
+const chartTooltip = { contentStyle: { background: 'rgba(24, 20, 38, .96)', border: '1px solid rgba(192,132,252,.28)', borderRadius: 12, color: '#f5f3ff' }, itemStyle: { color: '#e9d5ff' } };
 
 export function SuppliersTab() {
   const [data, setData] = useState<any>({ rows: [], summary: {} });
@@ -54,6 +58,10 @@ export function SuppliersTab() {
         </div>
       </div>
 
+      <div className="data-chart-grid">
+        <section className="data-chart-card"><h3 className="data-chart-title">Supplier Recommendation Mix</h3><div className="data-chart-wrap"><ResponsiveContainer width="100%" height="100%"><PieChart><Pie data={[{name:'Continue',value:Number(data.summary?.continue_count||0)},{name:'Review',value:Number(data.summary?.review_count||0)},{name:'Stop',value:Number(data.summary?.stop_count||0)}]} dataKey="value" nameKey="name" innerRadius={48} outerRadius={78} paddingAngle={4}>{[0,1,2].map(i=><Cell key={i} fill={CHART_COLORS[i]}/>)}</Pie><Tooltip {...chartTooltip}/><Legend/></PieChart></ResponsiveContainer></div></section>
+        <section className="data-chart-card"><h3 className="data-chart-title">Supplier Performance Scores</h3><div className="data-chart-wrap"><ResponsiveContainer width="100%" height="100%"><BarChart data={(data.rows||[]).slice(0,10)} layout="vertical"><CartesianGrid stroke="rgba(196,181,253,.13)" horizontal={false}/><XAxis type="number" tick={{fill:'#c4b5fd',fontSize:10}}/><YAxis type="category" dataKey="supplier" width={100} tick={{fill:'#c4b5fd',fontSize:9}}/><Tooltip {...chartTooltip}/><Bar dataKey="supplier_score" name="Score" fill="#a78bfa" radius={[0,6,6,0]}/></BarChart></ResponsiveContainer></div></section>
+      </div>
       <div className="card">
         <div className="card-header">
           <div>
@@ -161,6 +169,10 @@ export function ProductsTab() {
 
   return (
     <div>
+      <div className="data-chart-grid">
+        <section className="data-chart-card"><h3 className="data-chart-title">Product Category Mix</h3><div className="data-chart-wrap"><ResponsiveContainer width="100%" height="100%"><PieChart><Pie data={Object.values((data.rows||[]).reduce((a:any,p:any)=>{const k=p.category||'Other';a[k]=a[k]||{name:k,value:0};a[k].value+=1;return a;},{}))} dataKey="value" nameKey="name" innerRadius={45} outerRadius={76} paddingAngle={3}>{(data.rows||[]).slice(0,8).map((_:any,i:number)=><Cell key={i} fill={CHART_COLORS[i%CHART_COLORS.length]}/>)}</Pie><Tooltip {...chartTooltip}/><Legend/></PieChart></ResponsiveContainer></div></section>
+        <section className="data-chart-card"><h3 className="data-chart-title">Units Sold by Category</h3><div className="data-chart-wrap"><ResponsiveContainer width="100%" height="100%"><BarChart data={Object.values((data.rows||[]).reduce((a:any,p:any)=>{const k=p.category||'Other';a[k]=a[k]||{category:k,units:0};a[k].units+=Number(p.total_sold_qty||0);return a;},{})).sort((a:any,b:any)=>b.units-a.units).slice(0,8)}><CartesianGrid stroke="rgba(196,181,253,.13)" vertical={false}/><XAxis dataKey="category" tick={{fill:'#c4b5fd',fontSize:10}}/><YAxis tick={{fill:'#c4b5fd',fontSize:10}}/><Tooltip {...chartTooltip}/><Bar dataKey="units" name="Units Sold" fill="#c084fc" radius={[6,6,0,0]}/></BarChart></ResponsiveContainer></div></section>
+      </div>
       <div className="card" style={{ marginBottom: 16 }}>
         <div className="filter-bar" style={{ marginBottom: 0 }}>
           <input className="input" placeholder="Search product, supplier, city, theme..." value={search} onChange={(e) => setSearch(e.target.value)} style={{ minWidth: 260 }} />
