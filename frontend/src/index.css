@@ -1685,3 +1685,16 @@ body{margin:0!important}
   width:calc(100% - 242px)!important;
  }
 }
+
+
+/* Dark theme: change the page backdrop only; preserve existing dashboard cards and layouts */
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] #root,
+:root[data-theme="dark"] .app-shell,
+:root[data-theme="dark"] .main-area,
+:root[data-theme="dark"] .content {
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(112,75,170,.30) 0%, transparent 43%),
+    radial-gradient(ellipse at 88% 76%, rgba(78,49,126,.26) 0%, transparent 46%),
+    linear-gradient(135deg, #100d17 0%, #191323 48%, #110e1a 100%) !important;
+}
