@@ -6,7 +6,7 @@ import {
 import { Activity, AlertTriangle, ArrowUpRight, Boxes, PackageCheck, Store, TrendingUp, Users } from 'lucide-react';
 import { fmtINR, fmtNum } from '../api';
 
-const COLORS = ['#5148e5', '#8c85f2', '#b7b2fa', '#e0defe', '#6f77a8', '#b9c3d9', '#e3a56c', '#8db7aa'];
+const COLORS = ['#6C5CE7', '#00B894', '#FF7675', '#FDCB6E', '#0984E3', '#E84393', '#00CEC9', '#A29BFE'];
 function Metric({ label, value, note, icon: Icon, onClick }: any) {
   return <button className="kpi-card overview-ref-metric" onClick={onClick} type="button">
     <span className="overview-ref-icon"><Icon size={17}/></span>
@@ -40,7 +40,7 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
         <PanelTitle title="Sales Statistics" sub="Monthly revenue and gross profit from recorded sales"/>
         {trend.length ? <div className="overview-ref-chart"><ResponsiveContainer><LineChart data={trend} margin={{top:12,right:12,left:0,bottom:2}}>
           <CartesianGrid stroke="#eef0f5" strokeDasharray="3 4" vertical={false}/><XAxis dataKey="month" tick={{fontSize:10,fill:'#969bad'}} axisLine={false} tickLine={false}/><YAxis tick={{fontSize:10,fill:'#969bad'}} axisLine={false} tickLine={false} tickFormatter={v=>`₹${(v/100000).toFixed(0)}L`}/><Tooltip formatter={(v:any)=>fmtINR(v)}/><Legend/>
-          <Line type="monotone" dataKey="revenue" name="Revenue" stroke="#5148e5" strokeWidth={3} dot={false} activeDot={{r:5}}/><Line type="monotone" dataKey="gross_profit" name="Gross Profit" stroke="#e19a62" strokeWidth={2.5} dot={false} activeDot={{r:4}}/>
+          <Line type="monotone" dataKey="revenue" name="Revenue" stroke="#6C5CE7" strokeWidth={3} dot={false} activeDot={{r:5}}/><Line type="monotone" dataKey="gross_profit" name="Gross Profit" stroke="#00B894" strokeWidth={2.5} dot={false} activeDot={{r:4}}/>
         </LineChart></ResponsiveContainer></div> : <div className="empty-state">Sales trend will appear when sales data is available.</div>}
       </section>
       <section className="card overview-ref-side-panel">
