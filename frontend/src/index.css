@@ -1484,3 +1484,23 @@ body{
 .main-area,.content{
  background:transparent!important;
 }
+
+
+/* Single continuous blurred neutral backdrop is the page body */
+html,body,#root{
+ min-height:100%;
+ background:
+  radial-gradient(ellipse at 18% 12%,rgba(255,255,255,.72) 0%,transparent 48%),
+  radial-gradient(ellipse at 84% 78%,rgba(211,207,224,.58) 0%,transparent 52%),
+  linear-gradient(135deg,#e9e8ef 0%,#e3e2e9 50%,#eceaf0 100%)!important;
+ background-attachment:fixed!important;
+}
+body{margin:0!important}
+.app-shell{
+ background:transparent!important;
+ border:0!important;
+ box-shadow:none!important;
+ backdrop-filter:none!important;
+ -webkit-backdrop-filter:none!important;
+}
+.main-area,.content{background:transparent!important}
