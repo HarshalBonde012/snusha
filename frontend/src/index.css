@@ -1828,3 +1828,115 @@ tr:hover td{background:#f8faff!important}
  .topbar{position:relative!important;top:auto!important;border-radius:18px!important;padding:13px 15px!important}
  .content{padding:16px 2px 28px!important}
 }
+
+/* Workspace shell refinements */
+.sidebar-workspace-label{
+ margin:5px 11px 8px;color:#a2acc0;font-size:9px;font-weight:750;
+ letter-spacing:.16em;
+}
+.sidebar-navigation{display:flex;flex-direction:column;gap:2px;min-height:0}
+.sidebar-navigation .nav-section{margin-top:12px}
+.sidebar-footer{
+ margin-top:auto!important;padding:14px 10px 5px!important;
+ border-top:1px solid rgba(222,230,244,.9)!important;
+}
+.topbar-title{min-width:170px}
+.topbar-actions{display:flex;align-items:center;gap:9px}
+.topbar-search{min-width:190px}
+.help-action{width:36px;height:36px;display:grid;place-items:center}
+.overview-ref-page{display:flex;flex-direction:column;gap:19px}
+.overview-ref-heading{
+ display:flex;align-items:flex-end;justify-content:space-between;gap:16px;
+ padding:4px 4px 2px;
+}
+.overview-ref-heading>div>span{
+ display:inline-block;color:#8b9ac0;font-size:9px;font-weight:800;
+ letter-spacing:.16em;margin-bottom:7px;
+}
+.overview-ref-heading h2{margin:0;color:#202a42;font-size:25px;letter-spacing:-.045em;font-weight:760}
+.overview-ref-heading p{margin:6px 0 0;color:#8a96ac;font-size:12px}
+.overview-ref-summary{
+ display:flex;align-items:flex-start;gap:12px;padding:15px 18px;
+ border:1px solid #e5ebff;border-radius:16px;
+ background:linear-gradient(110deg,rgba(237,242,255,.96),rgba(250,251,255,.92));
+ color:#526fe0;box-shadow:0 5px 18px rgba(82,111,232,.045);
+}
+.overview-ref-summary strong{display:block;color:#435cae;font-size:12px;margin-bottom:3px}
+.overview-ref-summary p{margin:0;color:#687796;font-size:12px;line-height:1.6}
+.overview-ref-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.overview-ref-metric{
+ position:relative;display:flex;flex-direction:column;align-items:flex-start;
+ min-height:150px;text-align:left;padding:18px 18px 16px!important;
+ border:1px solid rgba(255,255,255,.98)!important;
+ background:rgba(255,255,255,.9)!important;border-radius:18px!important;
+ box-shadow:0 8px 24px rgba(72,91,143,.055)!important;cursor:pointer;
+ transition:border-color .2s ease,box-shadow .2s ease,background .2s ease;
+}
+.overview-ref-metric:hover{
+ border-color:#dce5ff!important;box-shadow:0 12px 28px rgba(72,91,143,.09)!important;
+ background:#fff!important;
+}
+.overview-ref-icon{
+ width:34px;height:34px;display:grid;place-items:center;border-radius:11px;
+ background:#edf1ff;color:#5976e7;margin-bottom:13px;
+}
+.overview-ref-metric .kpi-label{font-size:11px!important;font-weight:600}
+.overview-ref-metric .kpi-value{font-size:23px!important;letter-spacing:-.04em;margin:5px 0 3px}
+.overview-ref-metric .kpi-note{font-size:10px!important}
+.overview-ref-arrow{position:absolute;right:17px;top:18px;color:#aab7d7}
+.overview-ref-main-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(270px,.9fr);gap:15px}
+.overview-ref-bottom-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.35fr);gap:15px}
+.overview-ref-chart-panel,.overview-ref-side-panel{min-width:0}
+.overview-ref-panel-title{
+ display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:15px;
+}
+.overview-ref-panel-title h3{margin:0;color:#26324c;font-size:14px;font-weight:750;letter-spacing:-.015em}
+.overview-ref-panel-title p{margin:5px 0 0;color:#9aa5b8;font-size:10.5px}
+.overview-ref-chart{height:270px;width:100%}
+.overview-ref-snapshot{display:flex;flex-direction:column;gap:0}
+.overview-ref-snapshot>div{
+ display:flex;align-items:center;gap:11px;padding:13px 0;
+ border-bottom:1px solid #f0f2f8;
+}
+.overview-ref-snapshot>div:last-child{border-bottom:0}
+.snapshot-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;flex:none}
+.snapshot-icon.purple{background:#f0edff;color:#8270df}
+.snapshot-icon.orange{background:#fff4e8;color:#d59a50}
+.snapshot-icon.blue{background:#edf3ff;color:#6588e8}
+.snapshot-icon.rose{background:#fff0f3;color:#d87991}
+.overview-ref-snapshot small{display:block;color:#909bb0;font-size:10px;margin-bottom:4px}
+.overview-ref-snapshot strong{font-size:16px;color:#34415c}
+.overview-ref-snapshot em{font-size:10px;font-style:normal;font-weight:500;color:#98a2b4}
+.overview-ref-text-link{
+ display:flex;align-items:center;gap:6px;margin-top:13px;padding:0;border:0;
+ color:#5874df;background:transparent;font-size:11px;font-weight:700;cursor:pointer;
+}
+.overview-ref-donut-row{display:flex;align-items:center;gap:12px;min-height:190px}
+.overview-ref-donut{width:46%;height:190px;min-width:130px}
+.overview-ref-legend{flex:1;min-width:0}
+.overview-ref-legend>div{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #f1f3f8}
+.overview-ref-legend>div:last-child{border:0}
+.overview-ref-legend span{display:flex;align-items:center;gap:7px;color:#77839a;font-size:10px;min-width:0}
+.overview-ref-legend i{width:7px;height:7px;border-radius:50%;flex:none}
+.overview-ref-legend b{font-size:10px;color:#4b5872;white-space:nowrap}
+.overview-ref-date{display:block;color:#a2acbd;font-size:9px;margin-top:3px}
+.overview-ref-recent .table-wrap{box-shadow:none!important;border:0!important}
+.overview-ref-recent table{min-width:430px}
+@media(max-width:1100px){
+ .overview-ref-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .overview-ref-main-grid,.overview-ref-bottom-grid{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+ .overview-ref-heading{align-items:flex-start;flex-direction:column}
+ .overview-ref-heading h2{font-size:21px}
+ .overview-ref-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .overview-ref-metric{min-height:132px;padding:14px!important}
+ .overview-ref-metric .kpi-value{font-size:19px!important}
+ .topbar-actions{flex-wrap:wrap;justify-content:flex-end}
+ .topbar-search{min-width:0;flex:1}
+}
+@media(max-width:430px){
+ .overview-ref-kpis{grid-template-columns:1fr}
+ .overview-ref-donut-row{flex-direction:column}
+ .overview-ref-donut{width:100%}
+}
