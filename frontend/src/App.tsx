@@ -17,6 +17,8 @@ import {
   Search,
   Bell,
   ChevronDown,
+  Moon,
+  Sun,
 } from 'lucide-react';
 import { apiGet } from './api';
 import { OverviewTab } from './components/OverviewTab';
@@ -45,6 +47,12 @@ export default function App() {
   const [dashboard, setDashboard] = useState<any>(null);
   const [health, setHealth] = useState<any>(null);
   const [navSearch, setNavSearch] = useState('');
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => (localStorage.getItem('snusha-theme') as 'light' | 'dark') || 'light');
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem('snusha-theme', theme);
+  }, [theme]);
 
   const loadDashboard = () => {
     apiGet('/dashboard').then(setDashboard).catch(() => {});
@@ -103,6 +111,7 @@ export default function App() {
           </div>
           <div className="topbar-actions">
             <label className="topbar-search"><Search size={16} /><input value={navSearch} onChange={(e) => setNavSearch(e.target.value)} placeholder="Search pages..." aria-label="Search navigation" /></label>
+            <button className="icon-action theme-toggle" aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'} title={theme === 'light' ? 'Dark theme' : 'Light theme'} onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}>{theme === 'light' ? <Moon size={17}/> : <Sun size={17}/>}</button>
             <button className="icon-action" aria-label="Notifications"><Bell size={17} /><span /></button>
             <a className="btn btn-sm" href="/api/v1/reports/export/excel" download>
               <FileSpreadsheet size={14} /> Excel
