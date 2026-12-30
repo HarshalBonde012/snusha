@@ -1631,3 +1631,22 @@ body{margin:0!important}
 }
 .overview-ref-summary strong{color:#34344d!important}
 .overview-ref-summary p{color:#68697d!important}
+
+
+/* Business insight: match the subtle coloured top rim used on the other boxes */
+.overview-ref-summary{
+ background:rgba(255,255,255,.52)!important;
+ border:1px solid rgba(255,255,255,.88)!important;
+ box-shadow:0 16px 38px rgba(45,55,100,.085),0 2px 9px rgba(160,150,190,.045),inset 0 1px 0 rgba(255,255,255,.96),inset 0 0 24px rgba(255,255,255,.12)!important;
+}
+.overview-ref-summary::before{
+ content:""!important;
+ position:absolute!important;
+ top:0!important;left:0!important;right:0!important;
+ height:2px!important;
+ border-radius:22px 22px 0 0!important;
+ background:linear-gradient(90deg,rgba(167,139,250,.10) 0%,rgba(167,139,250,.52) 18%,rgba(125,211,252,.48) 36%,rgba(110,231,183,.42) 54%,rgba(253,224,155,.45) 72%,rgba(249,168,212,.48) 88%,rgba(196,181,253,.10) 100%)!important;
+ opacity:.62!important;
+ box-shadow:0 0 7px rgba(196,181,253,.16),0 1px 5px rgba(255,255,255,.75)!important;
+ pointer-events:none!important;
+}
