@@ -1693,3 +1693,138 @@ body{margin:0!important}
   border:1px solid rgba(255,255,255,.58)!important;
   box-shadow:0 8px 24px rgba(43,53,130,.045),inset 0 1px 0 rgba(255,255,255,.55)!important;
 }
+
+/* SNUSHA — Nimble-inspired light glass dashboard redesign */
+:root{
+  --bg:#edf2fc;
+  --surface:rgba(255,255,255,.88);
+  --surface-alt:#f6f8fd;
+  --sidebar:rgba(255,255,255,.90);
+  --sidebar-hover:#eef3ff;
+  --text:#20283d;
+  --text-muted:#8490a6;
+  --border:#e7ecf6;
+  --accent:#526fe8;
+  --accent-hover:#405bd1;
+  --accent-soft:#edf1ff;
+  --emerald:#239b78;
+  --emerald-soft:#e8f7f1;
+  --amber:#c58a42;
+  --amber-soft:#fff5e8;
+  --rose:#d46c7a;
+  --rose-soft:#fff0f2;
+  --radius:19px;
+  --shadow:0 10px 30px rgba(71,91,145,.065),0 2px 7px rgba(71,91,145,.035);
+}
+html,body,#root{min-height:100%;background:#edf2fc!important}
+body{
+ color:var(--text)!important;
+ background:
+  radial-gradient(ellipse at 8% 4%,rgba(205,222,255,.78) 0%,transparent 36%),
+  radial-gradient(ellipse at 93% 13%,rgba(218,230,255,.76) 0%,transparent 38%),
+  radial-gradient(ellipse at 76% 92%,rgba(232,224,255,.60) 0%,transparent 42%),
+  linear-gradient(135deg,#f2f5fc 0%,#eaf0fb 55%,#f3f2fc 100%)!important;
+ background-attachment:fixed!important;
+}
+.app-shell{min-height:100vh;gap:0;background:transparent!important}
+.sidebar{
+ position:fixed!important;inset:14px auto 14px 14px!important;
+ width:218px!important;min-width:218px!important;height:calc(100vh - 28px)!important;
+ padding:20px 13px!important;border:1px solid rgba(255,255,255,.92)!important;
+ border-radius:25px!important;background:rgba(255,255,255,.78)!important;
+ color:#4d5870!important;box-shadow:0 14px 40px rgba(70,91,145,.075),inset 0 1px 0 #fff!important;
+ backdrop-filter:blur(24px) saturate(155%)!important;-webkit-backdrop-filter:blur(24px) saturate(155%)!important;
+}
+.brand{padding:5px 9px 20px!important;border-bottom:1px solid #edf0f7!important;margin-bottom:13px!important}
+.brand-badge{width:35px!important;height:35px!important;border-radius:12px!important;background:linear-gradient(145deg,#7795f5,#526fe8)!important;box-shadow:0 7px 15px rgba(82,111,232,.22)!important}
+.brand h1{color:#27314a!important;letter-spacing:.035em!important}
+.brand span{color:#929bb0!important}
+.nav-section{color:#a0a9bb!important;font-size:9px!important;letter-spacing:.14em!important;padding:15px 12px 7px!important}
+.nav-item{
+ color:#68748b!important;border:1px solid transparent!important;border-radius:12px!important;
+ padding:10px 12px!important;margin:2px 0!important;font-size:12px!important;font-weight:550!important;
+}
+.nav-item:hover{background:#f1f4fc!important;color:#405fd2!important}
+.nav-item.active{
+ color:#3f5fcf!important;background:linear-gradient(100deg,#e9efff,#f3f6ff)!important;
+ border-color:#e1e9ff!important;box-shadow:inset 3px 0 #5e7bec,0 5px 14px rgba(82,111,232,.06)!important;
+}
+.sidebar-footer{border-top:1px solid #edf0f7!important;color:#8994a9!important}
+.main-area{
+ margin-left:246px!important;width:calc(100% - 246px)!important;min-width:0!important;
+ background:transparent!important;padding:14px 14px 0 0!important;
+}
+.topbar{
+ position:sticky!important;top:14px!important;z-index:20!important;min-height:76px!important;
+ padding:14px 25px!important;border:1px solid rgba(255,255,255,.94)!important;
+ border-radius:23px!important;background:rgba(255,255,255,.72)!important;
+ box-shadow:0 12px 32px rgba(70,91,145,.065),inset 0 1px 0 rgba(255,255,255,.98)!important;
+ backdrop-filter:blur(24px) saturate(165%)!important;-webkit-backdrop-filter:blur(24px) saturate(165%)!important;
+ overflow:hidden!important;
+}
+.topbar:before{
+ content:"";position:absolute;top:0;left:22px;right:22px;height:2px;border-radius:0 0 8px 8px;
+ background:linear-gradient(90deg,#8ea8ff 0%,#b9b5ff 28%,#a9d8f5 58%,#d9c4ff 82%,#f0c9dc 100%);
+ opacity:.78;pointer-events:none;
+}
+.topbar-title .eyebrow{color:#9aa6bd!important;font-size:8px!important;letter-spacing:.15em!important}
+.topbar-title h2{color:#202a42!important;font-size:18px!important}
+.topbar-title p{color:#8b96aa!important}
+.topbar-search,.icon-action,.topbar .btn:not(.btn-primary){
+ background:rgba(255,255,255,.82)!important;border:1px solid #e9eef8!important;
+ border-radius:12px!important;box-shadow:0 3px 10px rgba(71,91,145,.035)!important;color:#74819a!important;
+}
+.topbar-search input{color:#34405a!important}
+.icon-action span{box-shadow:0 0 0 2px #fff!important}
+.content{max-width:none!important;width:100%!important;padding:24px 10px 42px!important}
+.card,.kpi-card,.product-card,.overview-intro,.step-card,.table-wrap,.summary-banner{
+ background:rgba(255,255,255,.88)!important;border:1px solid rgba(255,255,255,.96)!important;
+ border-radius:19px!important;box-shadow:var(--shadow)!important;
+}
+.card{padding:19px 21px!important}
+.card-title{color:#27324a!important;font-size:14px!important}
+.card-sub,.kpi-label,.kpi-note{color:#929db0!important}
+.kpi-card{padding:18px 19px!important}
+.kpi-value{color:#202a42!important}
+.btn{border-radius:11px!important;border-color:#e5eaf5!important;background:#fff!important;color:#65718a!important}
+.btn-primary{background:linear-gradient(135deg,#6482f0,#526fe8)!important;border-color:#526fe8!important;color:#fff!important;box-shadow:0 7px 16px rgba(82,111,232,.20)!important}
+.btn-emerald{background:#269b7a!important;border-color:#269b7a!important;color:#fff!important}
+.input,.select,textarea{background:#fff!important;border:1px solid #e7ecf5!important;border-radius:11px!important;color:#34405a!important}
+.input:focus,.select:focus,textarea:focus{border-color:#a8b9fa!important;box-shadow:0 0 0 3px rgba(92,124,235,.10)!important}
+.tabs{background:#f1f4fb!important;border:1px solid #e8edf7!important;border-radius:13px!important}
+.tab-btn{border-radius:9px!important;color:#7d89a0!important}
+.tab-btn.active{background:#fff!important;color:#4e6de0!important;box-shadow:0 3px 10px rgba(67,88,143,.08)!important}
+.table-wrap{overflow:auto!important}
+table{color:#46516a!important}
+th{background:#f5f7fc!important;color:#8792a7!important;border-bottom-color:#e9edf5!important}
+td{border-bottom-color:#eff2f8!important}
+tr:hover td{background:#f8faff!important}
+.badge-indigo{background:#edf1ff!important;color:#526fe0!important}
+.badge-green{background:#eaf7f1!important;color:#258767!important}
+.badge-amber{background:#fff5e9!important;color:#b47a35!important}
+.badge-red{background:#fff0f2!important;color:#c45e6b!important}
+.summary-banner{background:linear-gradient(115deg,#f0f4ff,#f8fbff)!important;border-color:#e5ebff!important}
+.summary-banner strong{color:#5268bd!important}
+.summary-banner p{color:#58647c!important}
+.product-img{background:linear-gradient(135deg,#f0f4ff,#e8eefb)!important}
+.chat-messages{background:#f6f8fd!important;border-color:#e8edf6!important;border-radius:15px!important}
+.msg-bot{background:#fff!important;border-color:#e8edf6!important}
+.msg-user{background:#5876e8!important}
+.chip{background:#eef2ff!important;border-color:#dce5ff!important;color:#526fe0!important}
+.overview-intro{background:linear-gradient(115deg,rgba(255,255,255,.94),rgba(238,243,255,.88))!important;border-color:#fff!important}
+.overview-intro h3,.overview-section-heading h3{color:#26324c!important}
+.overview-eyebrow,.overview-section-heading p{color:#8d9ab2!important}
+.overview-intro-icon{background:linear-gradient(145deg,#7894f2,#526fe8)!important}
+.sales-legend-item,.overview-category-row{color:#7d89a0!important}
+.sales-legend-item strong{color:#3d4b68!important}
+@media(max-width:1024px){
+ .sidebar{width:194px!important;min-width:194px!important}
+ .main-area{margin-left:220px!important;width:calc(100% - 220px)!important}
+}
+@media(max-width:760px){
+ .app-shell{display:block!important;padding:8px!important}
+ .sidebar{position:relative!important;inset:auto!important;width:100%!important;min-width:0!important;height:auto!important;max-height:none!important;margin-bottom:9px!important;border-radius:19px!important}
+ .main-area{margin:0!important;width:100%!important;padding:0!important}
+ .topbar{position:relative!important;top:auto!important;border-radius:18px!important;padding:13px 15px!important}
+ .content{padding:16px 2px 28px!important}
+}
