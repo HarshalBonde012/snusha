@@ -1764,3 +1764,52 @@ body{margin:0!important}
 :root[data-theme="dark"] .theme-toggle{color:#d8c4ff!important}
 :root[data-theme="dark"] .overview-ref-summary strong{color:#f3effb!important}
 :root[data-theme="dark"] .overview-ref-summary p{color:#c9bfd9!important}
+
+
+/* Corrected dark theme: dark purple-black colour belongs to the page backdrop, not the cards */
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] #root,
+:root[data-theme="dark"] .app-shell,
+:root[data-theme="dark"] .main-area,
+:root[data-theme="dark"] .content{
+ background:
+  radial-gradient(ellipse at 12% 8%,rgba(112,75,170,.30) 0%,transparent 43%),
+  radial-gradient(ellipse at 88% 76%,rgba(78,49,126,.26) 0%,transparent 46%),
+  linear-gradient(135deg,#100d17 0%,#191323 48%,#110e1a 100%)!important;
+ color:#303247!important;
+}
+/* Keep all dashboard boxes in their existing light glass appearance */
+:root[data-theme="dark"] .card,
+:root[data-theme="dark"] .kpi-card,
+:root[data-theme="dark"] .overview-ref-metric,
+:root[data-theme="dark"] .overview-ref-summary,
+:root[data-theme="dark"] .product-card,
+:root[data-theme="dark"] .table-wrap,
+:root[data-theme="dark"] .summary-banner,
+:root[data-theme="dark"] .step-card,
+:root[data-theme="dark"] .domain-page .card,
+:root[data-theme="dark"] .sales-page .card,
+:root[data-theme="dark"] .domain-chart-grid>.card,
+:root[data-theme="dark"] .sales-chart-grid>.card{
+ background:rgba(255,255,255,.52)!important;
+ border:1px solid rgba(255,255,255,.88)!important;
+ color:#303247!important;
+ box-shadow:0 16px 38px rgba(45,55,100,.085),0 2px 9px rgba(160,150,190,.045),inset 0 1px 0 rgba(255,255,255,.96),inset 0 0 24px rgba(255,255,255,.12)!important;
+}
+:root[data-theme="dark"] .card h1,:root[data-theme="dark"] .card h2,
+:root[data-theme="dark"] .card h3,:root[data-theme="dark"] .card h4,
+:root[data-theme="dark"] .card strong,:root[data-theme="dark"] .kpi-value,
+:root[data-theme="dark"] .overview-ref-heading h2,
+:root[data-theme="dark"] .overview-ref-panel-title h3,
+:root[data-theme="dark"] .overview-ref-summary strong{
+ color:#303247!important;
+}
+:root[data-theme="dark"] .card p,:root[data-theme="dark"] .card span,
+:root[data-theme="dark"] .card label,:root[data-theme="dark"] .kpi-label,
+:root[data-theme="dark"] .kpi-note,:root[data-theme="dark"] .overview-ref-summary p,
+:root[data-theme="dark"] .overview-ref-heading p,:root[data-theme="dark"] .overview-ref-panel-title p{
+ color:#73758b!important;
+}
+:root[data-theme="dark"] .table-wrap th{background:rgba(235,235,247,.78)!important;color:#55576d!important}
+:root[data-theme="dark"] .table-wrap td{color:#45475b!important;border-color:#e7e7ef!important}
+:root[data-theme="dark"] .table-wrap tr:hover td{background:rgba(248,248,252,.8)!important}
