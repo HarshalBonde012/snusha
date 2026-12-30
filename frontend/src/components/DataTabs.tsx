@@ -188,7 +188,7 @@ export function SalesTab() {
   const categoryData = (salesAnalytics?.category_split || []).filter((item: any) => Number(item.revenue) > 0);
   const storeData = salesAnalytics?.store_split || [];
   const monthlyData = salesAnalytics?.monthly_trend || [];
-  const donutColors = ['#5148e5', '#8b83f6', '#b9b5fb', '#6f68d9', '#a5a0ee', '#d9d7ff', '#3932b5', '#9d97f8'];
+  const donutColors = ['#6C5CE7', '#00B894', '#FF7675', '#FDCB6E', '#0984E3', '#E84393', '#00CEC9', '#A29BFE'];
 
   return (
     <div className="sales-page">
@@ -239,8 +239,8 @@ export function SalesTab() {
                 <YAxis fontSize={11} tick={{ fill: '#7771cf' }} tickFormatter={(v) => `₹${(v / 100000).toFixed(0)}L`} />
                 <Tooltip formatter={(v: any) => fmtINR(v)} contentStyle={{ borderRadius: 10, border: '1px solid #e7e6ff' }} />
                 <Legend />
-                <Line type="monotone" dataKey="revenue" name="Sales Revenue" stroke="#5148e5" strokeWidth={3} dot={{ r: 3 }} activeDot={{ r: 5 }} />
-                <Line type="monotone" dataKey="gross_profit" name="Gross Profit" stroke="#8b83f6" strokeWidth={2.5} dot={{ r: 2 }} />
+                <Line type="monotone" dataKey="revenue" name="Sales Revenue" stroke="#6C5CE7" strokeWidth={3} dot={{ r: 3 }} activeDot={{ r: 5 }} />
+                <Line type="monotone" dataKey="gross_profit" name="Gross Profit" stroke="#00B894" strokeWidth={2.5} dot={{ r: 2 }} />
               </LineChart>
             </ResponsiveContainer>
           </div>
@@ -293,7 +293,7 @@ export function SalesTab() {
               <XAxis dataKey="store" fontSize={11} tick={{ fill: '#7771cf' }} />
               <YAxis fontSize={11} tick={{ fill: '#7771cf' }} tickFormatter={(v) => `₹${(v / 100000).toFixed(0)}L`} />
               <Tooltip formatter={(v: any) => fmtINR(v)} />
-              <Bar dataKey="revenue" name="Sales Revenue" fill="#6f68d9" radius={[7, 7, 0, 0]} />
+              <Bar dataKey="revenue" name="Sales Revenue" fill="#FF7675" radius={[7, 7, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -542,7 +542,7 @@ export function StockTab() {
     if (search) q.set('search', search);
     apiGet(`/stock?${q.toString()}`).then(setData).catch(() => {});
   }, [storeFilter, search]);
-  const colors = ['#5148e5', '#8b83f6', '#b9b5fb', '#6f68d9', '#a5a0ee', '#9d97f8'];
+  const colors = ['#6C5CE7', '#00B894', '#FF7675', '#FDCB6E', '#0984E3', '#E84393', '#00CEC9', '#A29BFE'];
   return (
     <div className="domain-page">
       <div className="domain-heading"><div><h3>Stock &amp; Valuation Overview</h3><p>Inventory quantities, valuation, store distribution and stock ageing</p></div><span className="badge badge-indigo">Inventory Analytics</span></div>
@@ -553,10 +553,10 @@ export function StockTab() {
         <div className="kpi-card"><div className="kpi-label">Potential Revenue</div><div className="kpi-value">{fmtINR((data.rows || []).reduce((s: number, r: any) => s + Number(r.potential_revenue || 0), 0))}</div><div className="kpi-note">From displayed stock records</div></div>
       </div>
       <div className="grid-2 domain-chart-grid">
-        <div className="card"><div className="card-header"><div><h3 className="card-title">Stock Value by Store</h3><p className="card-sub">Inventory valuation across stores</p></div></div><div style={{height:280}}><ResponsiveContainer><BarChart data={data.by_store || []}><CartesianGrid strokeDasharray="3 3" stroke="#efefff"/><XAxis dataKey="store" fontSize={11}/><YAxis fontSize={11} tickFormatter={(v) => `₹${(v/100000).toFixed(0)}L`}/><Tooltip formatter={(v:any)=>fmtINR(v)}/><Legend/><Bar dataKey="stock_value" name="Stock Value" fill="#5148e5" radius={[6,6,0,0]}/><Bar dataKey="potential_revenue" name="Potential Revenue" fill="#8b83f6" radius={[6,6,0,0]}/></BarChart></ResponsiveContainer></div></div>
+        <div className="card"><div className="card-header"><div><h3 className="card-title">Stock Value by Store</h3><p className="card-sub">Inventory valuation across stores</p></div></div><div style={{height:280}}><ResponsiveContainer><BarChart data={data.by_store || []}><CartesianGrid strokeDasharray="3 3" stroke="#efefff"/><XAxis dataKey="store" fontSize={11}/><YAxis fontSize={11} tickFormatter={(v) => `₹${(v/100000).toFixed(0)}L`}/><Tooltip formatter={(v:any)=>fmtINR(v)}/><Legend/><Bar dataKey="stock_value" name="Stock Value" fill="#6C5CE7" radius={[6,6,0,0]}/><Bar dataKey="potential_revenue" name="Potential Revenue" fill="#00B894" radius={[6,6,0,0]}/></BarChart></ResponsiveContainer></div></div>
         <div className="card"><div className="card-header"><div><h3 className="card-title">Stock Distribution by Category</h3><p className="card-sub">Units currently held by category</p></div></div>{(data.category_split || []).length ? <div style={{height:280}}><ResponsiveContainer><PieChart><Pie data={data.category_split} dataKey="stock_value" nameKey="category" innerRadius={62} outerRadius={100} paddingAngle={3}>{data.category_split.map((_:any,i:number)=><Cell key={i} fill={colors[i%colors.length]}/>)}</Pie><Tooltip formatter={(v:any)=>fmtINR(v)}/><Legend/></PieChart></ResponsiveContainer></div> : <div className="empty-state">Stock category data will appear after inventory is uploaded.</div>}</div>
       </div>
-      <div className="card"><div className="card-header"><div><h3 className="card-title">Inventory Age Profile</h3><p className="card-sub">Stock value and units by recorded stock age</p></div></div><div style={{height:260}}><ResponsiveContainer><LineChart data={data.age_split || []}><CartesianGrid strokeDasharray="3 3" stroke="#efefff"/><XAxis dataKey="stock_age_months" fontSize={11} tickFormatter={(v)=>`${v} mo`}/><YAxis fontSize={11} tickFormatter={(v)=>`₹${(v/100000).toFixed(0)}L`}/><Tooltip formatter={(v:any)=>fmtINR(v)}/><Legend/><Line type="monotone" dataKey="stock_value" name="Stock Value" stroke="#5148e5" strokeWidth={3}/><Line type="monotone" dataKey="units" name="Units" stroke="#8b83f6" strokeWidth={2}/></LineChart></ResponsiveContainer></div></div>
+      <div className="card"><div className="card-header"><div><h3 className="card-title">Inventory Age Profile</h3><p className="card-sub">Stock value and units by recorded stock age</p></div></div><div style={{height:260}}><ResponsiveContainer><LineChart data={data.age_split || []}><CartesianGrid strokeDasharray="3 3" stroke="#efefff"/><XAxis dataKey="stock_age_months" fontSize={11} tickFormatter={(v)=>`${v} mo`}/><YAxis fontSize={11} tickFormatter={(v)=>`₹${(v/100000).toFixed(0)}L`}/><Tooltip formatter={(v:any)=>fmtINR(v)}/><Legend/><Line type="monotone" dataKey="stock_value" name="Stock Value" stroke="#6C5CE7" strokeWidth={3}/><Line type="monotone" dataKey="units" name="Units" stroke="#00B894" strokeWidth={2}/></LineChart></ResponsiveContainer></div></div>
       <div className="card"><div className="filter-bar"><input className="input" placeholder="Search product or supplier..." value={search} onChange={(e)=>setSearch(e.target.value)}/><select className="select" value={storeFilter} onChange={(e)=>setStoreFilter(e.target.value)}><option value="">All Stores</option>{(data.stores || []).map((s:string)=><option key={s} value={s}>{s}</option>)}</select></div><div className="table-wrap"><table><thead><tr><th>Store</th><th>Product</th><th>Category</th><th>Stock On Hand</th><th>Unit Cost</th><th>Stock Value</th><th>Age (mo)</th><th>Target Margin</th><th>Source</th></tr></thead><tbody>{(data.rows || []).map((r:any,i:number)=><tr key={i}><td><span className="badge badge-slate">{r.store}</span></td><td title={r.product}><strong>{r.product}</strong></td><td>{r.category}</td><td>{fmtNum(r.stock_on_hand)}</td><td>{fmtINR(r.unit_cost)}</td><td><strong>{fmtINR(r.stock_value)}</strong></td><td>{r.stock_age_months}m</td><td><span className={`badge ${r.target_margin_pct <= 0 ? 'badge-red' : r.target_margin_pct <= 30 ? 'badge-amber' : 'badge-green'}`}>{r.target_margin_pct}%</span></td><td><span className="badge badge-indigo">{r.stock_source}</span></td></tr>)}</tbody></table></div></div>
     </div>
   );
