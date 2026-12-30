@@ -1591,3 +1591,29 @@ body{margin:0!important}
   linear-gradient(120deg,rgba(255,255,255,.12),transparent 42%,transparent 70%,rgba(255,255,255,.08))!important;
  opacity:.72!important;
 }
+
+
+/* Restrained colour treatment: topbar and primary instruction/content surface only */
+.topbar{
+ position:relative!important;
+ overflow:hidden;
+ background:linear-gradient(110deg,rgba(235,231,255,.68),rgba(231,246,250,.62) 48%,rgba(255,238,244,.62))!important;
+ border:1px solid rgba(255,255,255,.88)!important;
+ box-shadow:0 14px 34px rgba(75,74,125,.10),inset 0 1px 0 rgba(255,255,255,.96)!important;
+}
+.topbar::before{
+ content:"";position:absolute;top:0;left:0;right:0;height:2px;
+ background:linear-gradient(90deg,rgba(167,139,250,.25),rgba(125,211,252,.48),rgba(110,231,183,.38),rgba(249,168,212,.42));
+ pointer-events:none;
+}
+.content{
+ position:relative;
+}
+.content > .page-instructions,.content > .instruction-container,.content > .instructions-card,
+.content > .page-intro{
+ background:linear-gradient(115deg,rgba(235,231,255,.58),rgba(231,246,250,.52),rgba(255,238,244,.52))!important;
+ border:1px solid rgba(255,255,255,.86)!important;
+ box-shadow:0 14px 32px rgba(75,74,125,.08),inset 0 1px 0 rgba(255,255,255,.94)!important;
+ backdrop-filter:blur(24px) saturate(170%)!important;
+ -webkit-backdrop-filter:blur(24px) saturate(170%)!important;
+}
