@@ -14,6 +14,9 @@ import {
   FileSpreadsheet,
   FileText,
   Layers,
+  Search,
+  Bell,
+  ChevronDown,
 } from 'lucide-react';
 import { apiGet } from './api';
 import { OverviewTab } from './components/OverviewTab';
@@ -42,6 +45,7 @@ export default function App() {
   const [tab, setTab] = useState('overview');
   const [dashboard, setDashboard] = useState<any>(null);
   const [health, setHealth] = useState<any>(null);
+  const [navSearch, setNavSearch] = useState('');
 
   const loadDashboard = () => {
     apiGet('/dashboard').then(setDashboard).catch(() => {});
@@ -52,6 +56,7 @@ export default function App() {
 
   const current = NAV.find((n) => n.id === tab) || NAV[0];
   let lastSection = '';
+  const visibleNav = NAV.filter((item) => `${item.label} ${item.section}`.toLowerCase().includes(navSearch.toLowerCase()));
 
   return (
     <div className="app-shell">
@@ -64,7 +69,7 @@ export default function App() {
           </div>
         </div>
 
-        {NAV.map((item) => {
+        {visibleNav.map((item) => {
           const Icon = item.icon;
           const showSection = item.section !== lastSection;
           lastSection = item.section;
@@ -79,6 +84,8 @@ export default function App() {
           );
         })}
 
+        {visibleNav.length === 0 && <div className="nav-empty">No matching pages</div>}
+
         <div className="sidebar-footer">
           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
             <span style={{ width: 8, height: 8, borderRadius: '50%', background: health?.pipeline_ready ? '#10b981' : '#f59e0b', display: 'inline-block' }} />
@@ -91,10 +98,13 @@ export default function App() {
       <div className="main-area">
         <header className="topbar">
           <div className="topbar-title">
+            <span className="eyebrow">RETAIL MANAGEMENT PLATFORM</span>
             <h2>{current.label}</h2>
-            <p>SNUSHA &amp; SNUSHA DESIGNER · Forecasting, Transfers, Suppliers &amp; Liquidation</p>
+            <p>Business overview and operational intelligence</p>
           </div>
           <div className="topbar-actions">
+            <label className="topbar-search"><Search size={16} /><input value={navSearch} onChange={(e) => setNavSearch(e.target.value)} placeholder="Search pages..." aria-label="Search navigation" /></label>
+            <button className="icon-action" aria-label="Notifications"><Bell size={17} /><span /></button>
             <a className="btn btn-sm" href="/api/v1/reports/export/excel" download>
               <FileSpreadsheet size={14} /> Excel
             </a>
