@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { UploadCloud, Play, CheckCircle2, RefreshCw } from 'lucide-react';
-import { Bar, BarChart, CartesianGrid, Cell, Legend, Line, LineChart, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { apiGet, apiPost, apiUpload, fmtINR, fmtNum } from '../api';
 
 export function PipelineTab({ onPipelineComplete }: { onPipelineComplete: () => void }) {
@@ -166,8 +165,7 @@ export function PipelineTab({ onPipelineComplete }: { onPipelineComplete: () => 
 }
 
 export function SalesTab() {
-  const [data, setData] = useState<any>({ rows: [], stores: [], categories: [], summary: {} });
-  const [salesAnalytics, setSalesAnalytics] = useState<any>(null);
+  const [data, setData] = useState<any>({ rows: [], stores: [], categories: [] });
   const [storeFilter, setStoreFilter] = useState('');
   const [category, setCategory] = useState('');
   const [search, setSearch] = useState('');
@@ -180,190 +178,56 @@ export function SalesTab() {
     apiGet(`/sales?${q.toString()}`).then(setData).catch(() => {});
   }, [storeFilter, category, search]);
 
-  useEffect(() => {
-    apiGet('/dashboard').then(setSalesAnalytics).catch(() => {});
-  }, []);
-
-  const salesKpis = salesAnalytics?.kpis || {};
-  const categoryData = (salesAnalytics?.category_split || []).filter((item: any) => Number(item.revenue) > 0);
-  const storeData = salesAnalytics?.store_split || [];
-  const monthlyData = salesAnalytics?.monthly_trend || [];
-  const donutColors = ['#6C5CE7', '#00B894', '#FF7675', '#FDCB6E', '#0984E3', '#E84393', '#00CEC9', '#A29BFE'];
-
   return (
-    <div className="sales-page">
-      <div className="sales-overview-heading">
+    <div className="card">
+      <div className="card-header">
         <div>
-          <h3 className="card-title">Sales Performance Overview</h3>
-          <p className="card-sub">Sales-only performance, revenue trends and contribution analysis</p>
-        </div>
-        <span className="badge badge-indigo">Sales Analytics</span>
-      </div>
-
-      <div className="kpi-grid sales-kpi-grid">
-        <div className="kpi-card">
-          <div className="kpi-label">Total Sales Revenue</div>
-          <div className="kpi-value">{fmtINR(salesKpis.total_revenue)}</div>
-          <div className="kpi-note">Recorded merchandise sales</div>
-        </div>
-        <div className="kpi-card">
-          <div className="kpi-label">Units Sold</div>
-          <div className="kpi-value">{fmtNum(salesKpis.total_units_sold)}</div>
-          <div className="kpi-note">Total sales quantity</div>
-        </div>
-        <div className="kpi-card">
-          <div className="kpi-label">Average Gross Margin</div>
-          <div className="kpi-value">{Number(salesKpis.avg_margin_pct || 0).toFixed(1)}%</div>
-          <div className="kpi-note">Average across sales records</div>
-        </div>
-        <div className="kpi-card">
-          <div className="kpi-label">Sales Records</div>
-          <div className="kpi-value">{fmtNum(data.total_rows)}</div>
-          <div className="kpi-note">Matching current ledger filters</div>
+          <h3 className="card-title">Sales Ledger</h3>
+          <p className="card-sub">
+            {fmtNum(data.total_rows)} records · Revenue {fmtINR(data.summary?.total_revenue)} · Qty {fmtNum(data.summary?.total_qty)} · Avg Margin {data.summary?.avg_margin_pct || 0}%
+          </p>
         </div>
       </div>
-
-      <div className="grid-2 sales-chart-grid">
-        <div className="card sales-chart-card">
-          <div className="card-header">
-            <div>
-              <h3 className="card-title">Revenue &amp; Gross Profit Trend</h3>
-              <p className="card-sub">Monthly sales performance · merchandise only</p>
-            </div>
-          </div>
-          <div style={{ width: '100%', height: 290 }}>
-            <ResponsiveContainer>
-              <LineChart data={monthlyData} margin={{ top: 8, right: 12, left: 4, bottom: 4 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#efefff" />
-                <XAxis dataKey="month" fontSize={11} tick={{ fill: '#7771cf' }} />
-                <YAxis fontSize={11} tick={{ fill: '#7771cf' }} tickFormatter={(v) => `₹${(v / 100000).toFixed(0)}L`} />
-                <Tooltip formatter={(v: any) => fmtINR(v)} contentStyle={{ borderRadius: 10, border: '1px solid #e7e6ff' }} />
-                <Legend />
-                <Line type="monotone" dataKey="revenue" name="Sales Revenue" stroke="#6C5CE7" strokeWidth={3} dot={{ r: 3 }} activeDot={{ r: 5 }} />
-                <Line type="monotone" dataKey="gross_profit" name="Gross Profit" stroke="#00B894" strokeWidth={2.5} dot={{ r: 2 }} />
-              </LineChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
-
-        <div className="card sales-chart-card">
-          <div className="card-header">
-            <div>
-              <h3 className="card-title">Sales by Category</h3>
-              <p className="card-sub">Revenue contribution across product categories</p>
-            </div>
-          </div>
-          {categoryData.length ? (
-            <>
-              <div style={{ width: '100%', height: 245 }}>
-                <ResponsiveContainer>
-                  <PieChart>
-                    <Pie data={categoryData} dataKey="revenue" nameKey="category" innerRadius={65} outerRadius={96} paddingAngle={3} stroke="#fff" strokeWidth={2}>
-                      {categoryData.map((_: any, i: number) => <Cell key={i} fill={donutColors[i % donutColors.length]} />)}
-                    </Pie>
-                    <Tooltip formatter={(v: any) => fmtINR(v)} />
-                  </PieChart>
-                </ResponsiveContainer>
-              </div>
-              <div className="sales-category-legend">
-                {categoryData.map((item: any, i: number) => (
-                  <div className="sales-legend-item" key={item.category}>
-                    <span className="sales-legend-dot" style={{ background: donutColors[i % donutColors.length] }} />
-                    <span title={item.category}>{item.category}</span>
-                    <strong>{fmtINR(item.revenue)}</strong>
-                  </div>
-                ))}
-              </div>
-            </>
-          ) : <div className="empty-state">Category sales data will appear after the sales pipeline is ready.</div>}
-        </div>
+      <div className="filter-bar">
+        <input className="input" placeholder="Search product, supplier, bill..." value={search} onChange={(e) => setSearch(e.target.value)} />
+        <select className="select" value={storeFilter} onChange={(e) => setStoreFilter(e.target.value)}>
+          <option value="">All Stores</option>
+          {(data.stores || []).map((s: string) => <option key={s} value={s}>{s}</option>)}
+        </select>
+        <select className="select" value={category} onChange={(e) => setCategory(e.target.value)}>
+          <option value="">All Categories</option>
+          {(data.categories || []).map((c: string) => <option key={c} value={c}>{c}</option>)}
+        </select>
       </div>
-
-      <div className="card sales-chart-card">
-        <div className="card-header">
-          <div>
-            <h3 className="card-title">Store-wise Sales Performance</h3>
-            <p className="card-sub">Revenue generated by each store</p>
-          </div>
-        </div>
-        <div style={{ width: '100%', height: 280 }}>
-          <ResponsiveContainer>
-            <BarChart data={storeData} margin={{ top: 8, right: 16, left: 4, bottom: 4 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#efefff" />
-              <XAxis dataKey="store" fontSize={11} tick={{ fill: '#7771cf' }} />
-              <YAxis fontSize={11} tick={{ fill: '#7771cf' }} tickFormatter={(v) => `₹${(v / 100000).toFixed(0)}L`} />
-              <Tooltip formatter={(v: any) => fmtINR(v)} />
-              <Bar dataKey="revenue" name="Sales Revenue" fill="#FF7675" radius={[7, 7, 0, 0]} />
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
-        <div className="table-wrap">
-          <table>
-            <thead><tr><th>Store</th><th>Units Sold</th><th>Revenue</th><th>Average Margin</th></tr></thead>
-            <tbody>
-              {storeData.map((item: any) => (
-                <tr key={item.store}>
-                  <td><strong>{item.store}</strong></td>
-                  <td>{fmtNum(item.units)}</td>
-                  <td><strong>{fmtINR(item.revenue)}</strong></td>
-                  <td><span className="badge badge-indigo">{Number(item.avg_margin || 0).toFixed(1)}%</span></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div className="card sales-ledger-card">
-        <div className="card-header">
-          <div>
-            <h3 className="card-title">Sales Ledger</h3>
-            <p className="card-sub">
-              {fmtNum(data.total_rows)} matching records · Revenue {fmtINR(data.summary?.total_revenue)} · Qty {fmtNum(data.summary?.total_qty)} · Avg Margin {data.summary?.avg_margin_pct || 0}%
-            </p>
-          </div>
-        </div>
-        <div className="filter-bar">
-          <input className="input" placeholder="Search product, supplier, bill..." value={search} onChange={(e) => setSearch(e.target.value)} />
-          <select className="select" value={storeFilter} onChange={(e) => setStoreFilter(e.target.value)}>
-            <option value="">All Stores</option>
-            {(data.stores || []).map((s: string) => <option key={s} value={s}>{s}</option>)}
-          </select>
-          <select className="select" value={category} onChange={(e) => setCategory(e.target.value)}>
-            <option value="">All Categories</option>
-            {(data.categories || []).map((c: string) => <option key={c} value={c}>{c}</option>)}
-          </select>
-        </div>
-        <div className="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Date</th><th>Store</th><th>Bill No</th><th>Product</th><th>Category</th><th>Supplier</th><th>Qty</th><th>Price</th><th>Cost</th><th>Margin %</th><th>Revenue</th>
+      <div className="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th><th>Store</th><th>Bill No</th><th>Product</th><th>Category</th><th>Supplier</th><th>Qty</th><th>Price</th><th>Cost</th><th>Margin %</th><th>Revenue</th>
+            </tr>
+          </thead>
+          <tbody>
+            {(data.rows || []).map((r: any, i: number) => (
+              <tr key={i}>
+                <td>{r.date}</td>
+                <td><span className="badge badge-slate">{r.store}</span></td>
+                <td>{r.bill_no}</td>
+                <td title={r.product}>{r.product}</td>
+                <td>{r.category}</td>
+                <td title={r.supplier}>{r.supplier}</td>
+                <td>{fmtNum(r.qty)}</td>
+                <td>{fmtINR(r.effective_selling_price)}</td>
+                <td>{fmtINR(r.unit_cost)}</td>
+                <td>
+                  <span className={`badge ${r.gross_margin_pct >= 50 ? 'badge-green' : r.gross_margin_pct >= 20 ? 'badge-amber' : 'badge-red'}`}>
+                    {Number(r.gross_margin_pct || 0).toFixed(1)}%
+                  </span>
+                </td>
+                <td><strong>{fmtINR(r.revenue)}</strong></td>
               </tr>
-            </thead>
-            <tbody>
-              {(data.rows || []).map((r: any, i: number) => (
-                <tr key={i}>
-                  <td>{r.date}</td>
-                  <td><span className="badge badge-slate">{r.store}</span></td>
-                  <td>{r.bill_no}</td>
-                  <td title={r.product}>{r.product}</td>
-                  <td>{r.category}</td>
-                  <td title={r.supplier}>{r.supplier}</td>
-                  <td>{fmtNum(r.qty)}</td>
-                  <td>{fmtINR(r.effective_selling_price)}</td>
-                  <td>{fmtINR(r.unit_cost)}</td>
-                  <td>
-                    <span className={`badge ${r.gross_margin_pct >= 50 ? 'badge-green' : r.gross_margin_pct >= 20 ? 'badge-amber' : 'badge-red'}`}>
-                      {Number(r.gross_margin_pct || 0).toFixed(1)}%
-                    </span>
-                  </td>
-                  <td><strong>{fmtINR(r.revenue)}</strong></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+            ))}
+          </tbody>
+        </table>
       </div>
     </div>
   );
@@ -533,31 +397,72 @@ export function InwardPaymentsTab() {
 }
 
 export function StockTab() {
-  const [data, setData] = useState<any>({ rows: [], by_store: [], stores: [], categories: [], category_split: [], age_split: [] });
+  const [data, setData] = useState<any>({ rows: [], by_store: [], stores: [], categories: [] });
   const [storeFilter, setStoreFilter] = useState('');
   const [search, setSearch] = useState('');
+
   useEffect(() => {
     const q = new URLSearchParams({ limit: '200' });
     if (storeFilter) q.set('store', storeFilter);
     if (search) q.set('search', search);
     apiGet(`/stock?${q.toString()}`).then(setData).catch(() => {});
   }, [storeFilter, search]);
-  const colors = ['#6C5CE7', '#00B894', '#FF7675', '#FDCB6E', '#0984E3', '#E84393', '#00CEC9', '#A29BFE'];
+
   return (
-    <div className="domain-page">
-      <div className="domain-heading"><div><h3>Stock &amp; Valuation Overview</h3><p>Inventory quantities, valuation, store distribution and stock ageing</p></div><span className="badge badge-indigo">Inventory Analytics</span></div>
-      <div className="kpi-grid domain-kpis">
-        <div className="kpi-card"><div className="kpi-label">Total Stock Units</div><div className="kpi-value">{fmtNum(data.total_units)}</div><div className="kpi-note">Current stock on hand</div></div>
-        <div className="kpi-card"><div className="kpi-label">Total Stock Value</div><div className="kpi-value">{fmtINR(data.total_value)}</div><div className="kpi-note">Current inventory valuation</div></div>
-        <div className="kpi-card"><div className="kpi-label">Product Lines</div><div className="kpi-value">{fmtNum((data.rows || []).length)}</div><div className="kpi-note">Displayed matching records</div></div>
-        <div className="kpi-card"><div className="kpi-label">Potential Revenue</div><div className="kpi-value">{fmtINR((data.rows || []).reduce((s: number, r: any) => s + Number(r.potential_revenue || 0), 0))}</div><div className="kpi-note">From displayed stock records</div></div>
+    <div>
+      <div className="kpi-grid">
+        <div className="kpi-card">
+          <div className="kpi-label">Total Stock Units</div>
+          <div className="kpi-value">{fmtNum(data.total_units)}</div>
+          <div className="kpi-note">Inward − Sales + Returns</div>
+        </div>
+        <div className="kpi-card">
+          <div className="kpi-label">Total Stock Value</div>
+          <div className="kpi-value">{fmtINR(data.total_value)}</div>
+          <div className="kpi-note">Units × Unit Cost</div>
+        </div>
+        {(data.by_store || []).map((b: any) => (
+          <div className="kpi-card" key={b.store}>
+            <div className="kpi-label">{b.store}</div>
+            <div className="kpi-value">{fmtINR(b.stock_value)}</div>
+            <div className="kpi-note">{fmtNum(b.units)} units · {b.skus} product lines</div>
+          </div>
+        ))}
       </div>
-      <div className="grid-2 domain-chart-grid">
-        <div className="card"><div className="card-header"><div><h3 className="card-title">Stock Value by Store</h3><p className="card-sub">Inventory valuation across stores</p></div></div><div style={{height:280}}><ResponsiveContainer><BarChart data={data.by_store || []}><CartesianGrid strokeDasharray="3 3" stroke="#efefff"/><XAxis dataKey="store" fontSize={11}/><YAxis fontSize={11} tickFormatter={(v) => `₹${(v/100000).toFixed(0)}L`}/><Tooltip formatter={(v:any)=>fmtINR(v)}/><Legend/><Bar dataKey="stock_value" name="Stock Value" fill="#6C5CE7" radius={[6,6,0,0]}/><Bar dataKey="potential_revenue" name="Potential Revenue" fill="#00B894" radius={[6,6,0,0]}/></BarChart></ResponsiveContainer></div></div>
-        <div className="card"><div className="card-header"><div><h3 className="card-title">Stock Distribution by Category</h3><p className="card-sub">Units currently held by category</p></div></div>{(data.category_split || []).length ? <div style={{height:280}}><ResponsiveContainer><PieChart><Pie data={data.category_split} dataKey="stock_value" nameKey="category" innerRadius={62} outerRadius={100} paddingAngle={3}>{data.category_split.map((_:any,i:number)=><Cell key={i} fill={colors[i%colors.length]}/>)}</Pie><Tooltip formatter={(v:any)=>fmtINR(v)}/><Legend/></PieChart></ResponsiveContainer></div> : <div className="empty-state">Stock category data will appear after inventory is uploaded.</div>}</div>
+
+      <div className="card">
+        <div className="filter-bar">
+          <input className="input" placeholder="Search product or supplier..." value={search} onChange={(e) => setSearch(e.target.value)} />
+          <select className="select" value={storeFilter} onChange={(e) => setStoreFilter(e.target.value)}>
+            <option value="">All Stores</option>
+            {(data.stores || []).map((s: string) => <option key={s} value={s}>{s}</option>)}
+          </select>
+        </div>
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Store</th><th>Product</th><th>Category</th><th>Stock On Hand</th><th>Unit Cost</th><th>Stock Value</th><th>Age (mo)</th><th>Target Margin</th><th>Source</th>
+              </tr>
+            </thead>
+            <tbody>
+              {(data.rows || []).map((r: any, i: number) => (
+                <tr key={i}>
+                  <td><span className="badge badge-slate">{r.store}</span></td>
+                  <td title={r.product}><strong>{r.product}</strong></td>
+                  <td>{r.category}</td>
+                  <td>{fmtNum(r.stock_on_hand)}</td>
+                  <td>{fmtINR(r.unit_cost)}</td>
+                  <td><strong>{fmtINR(r.stock_value)}</strong></td>
+                  <td>{r.stock_age_months}m</td>
+                  <td><span className={`badge ${r.target_margin_pct <= 0 ? 'badge-red' : r.target_margin_pct <= 30 ? 'badge-amber' : 'badge-green'}`}>{r.target_margin_pct}%</span></td>
+                  <td><span className="badge badge-indigo">{r.stock_source}</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
-      <div className="card"><div className="card-header"><div><h3 className="card-title">Inventory Age Profile</h3><p className="card-sub">Stock value and units by recorded stock age</p></div></div><div style={{height:260}}><ResponsiveContainer><LineChart data={data.age_split || []}><CartesianGrid strokeDasharray="3 3" stroke="#efefff"/><XAxis dataKey="stock_age_months" fontSize={11} tickFormatter={(v)=>`${v} mo`}/><YAxis fontSize={11} tickFormatter={(v)=>`₹${(v/100000).toFixed(0)}L`}/><Tooltip formatter={(v:any)=>fmtINR(v)}/><Legend/><Line type="monotone" dataKey="stock_value" name="Stock Value" stroke="#6C5CE7" strokeWidth={3}/><Line type="monotone" dataKey="units" name="Units" stroke="#00B894" strokeWidth={2}/></LineChart></ResponsiveContainer></div></div>
-      <div className="card"><div className="filter-bar"><input className="input" placeholder="Search product or supplier..." value={search} onChange={(e)=>setSearch(e.target.value)}/><select className="select" value={storeFilter} onChange={(e)=>setStoreFilter(e.target.value)}><option value="">All Stores</option>{(data.stores || []).map((s:string)=><option key={s} value={s}>{s}</option>)}</select></div><div className="table-wrap"><table><thead><tr><th>Store</th><th>Product</th><th>Category</th><th>Stock On Hand</th><th>Unit Cost</th><th>Stock Value</th><th>Age (mo)</th><th>Target Margin</th><th>Source</th></tr></thead><tbody>{(data.rows || []).map((r:any,i:number)=><tr key={i}><td><span className="badge badge-slate">{r.store}</span></td><td title={r.product}><strong>{r.product}</strong></td><td>{r.category}</td><td>{fmtNum(r.stock_on_hand)}</td><td>{fmtINR(r.unit_cost)}</td><td><strong>{fmtINR(r.stock_value)}</strong></td><td>{r.stock_age_months}m</td><td><span className={`badge ${r.target_margin_pct <= 0 ? 'badge-red' : r.target_margin_pct <= 30 ? 'badge-amber' : 'badge-green'}`}>{r.target_margin_pct}%</span></td><td><span className="badge badge-indigo">{r.stock_source}</span></td></tr>)}</tbody></table></div></div>
     </div>
   );
 }
