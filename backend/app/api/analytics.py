@@ -100,6 +100,7 @@ def get_dashboard(db: Session = Depends(get_db)):
             "aged_over_12m": int((liq["stock_age_months"] > 12).sum()) if not liq.empty else 0,
         },
         "monthly_trend": monthly_trend,
+        "recent_sales": records_clean(sales.sort_values("date", ascending=False).head(8)) if not sales.empty else [],
         "store_split": store_split,
         "category_split": category_split,
         "stock_category_split": stock_category_split,
