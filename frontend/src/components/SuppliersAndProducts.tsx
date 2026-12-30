@@ -1,10 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { Bar, BarChart, CartesianGrid, Cell, Legend, Line, LineChart, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { Image as ImageIcon, MapPin, Building2, Edit3, Check, X } from 'lucide-react';
 import { apiGet, apiPatch, fmtINR, fmtNum } from '../api';
-
-const CHART_COLORS = ['#542D38', '#9B6A70', '#C49A7A', '#B98572', '#D7BDAA', '#E2CFC2'];
-const chartTooltip = { contentStyle: { background: '#FFFFFF', border: '1px solid #E8DED6', borderRadius: 12, color: '#34252A', boxShadow: '0 8px 24px rgba(73,43,46,.10)' }, itemStyle: { color: '#542D38' } };
 
 export function SuppliersTab() {
   const [data, setData] = useState<any>({ rows: [], summary: {} });
@@ -58,10 +54,6 @@ export function SuppliersTab() {
         </div>
       </div>
 
-      <div className="data-chart-grid">
-        <section className="data-chart-card"><h3 className="data-chart-title">Supplier Recommendation Mix</h3><div className="data-chart-wrap"><ResponsiveContainer width="100%" height="100%"><PieChart><Pie data={[{name:'Continue',value:Number(data.summary?.continue_count||0)},{name:'Review',value:Number(data.summary?.review_count||0)},{name:'Stop',value:Number(data.summary?.stop_count||0)}]} dataKey="value" nameKey="name" innerRadius={48} outerRadius={78} paddingAngle={4}>{[0,1,2].map(i=><Cell key={i} fill={CHART_COLORS[i]}/>)}</Pie><Tooltip {...chartTooltip}/><Legend/></PieChart></ResponsiveContainer></div></section>
-        <section className="data-chart-card"><h3 className="data-chart-title">Supplier Performance Scores</h3><div className="data-chart-wrap"><ResponsiveContainer width="100%" height="100%"><BarChart data={(data.rows||[]).slice(0,10)} layout="vertical"><CartesianGrid stroke="#E9E0D9" horizontal={false}/><XAxis type="number" tick={{fill:'#806F70',fontSize:10}}/><YAxis type="category" dataKey="supplier" width={100} tick={{fill:'#806F70',fontSize:9}}/><Tooltip {...chartTooltip}/><Bar dataKey="supplier_score" name="Score" fill="#542D38" radius={[0,6,6,0]}/></BarChart></ResponsiveContainer></div></section>
-      </div>
       <div className="card">
         <div className="card-header">
           <div>
@@ -167,22 +159,8 @@ export function ProductsTab() {
     load();
   };
 
-  const productUnits = (data.rows || []).reduce((sum: number, p: any) => sum + Number(p.total_sold_qty || 0), 0);
-  const productRevenue = (data.rows || []).reduce((sum: number, p: any) => sum + Number(p.selling_price || 0) * Number(p.total_sold_qty || 0), 0);
-
   return (
     <div>
-      <div className="kpi-grid">
-        <div className="kpi-card"><div className="kpi-label">Total Products</div><div className="kpi-value">{fmtNum(data.total_rows || (data.rows || []).length)}</div></div>
-        <div className="kpi-card"><div className="kpi-label">Categories</div><div className="kpi-value">{fmtNum((data.categories || []).length)}</div></div>
-        <div className="kpi-card"><div className="kpi-label">Units Sold</div><div className="kpi-value">{fmtNum(productUnits)}</div></div>
-        <div className="kpi-card"><div className="kpi-label">Product Revenue</div><div className="kpi-value">{fmtINR(productRevenue)}</div></div>
-      </div>
-      <div className="data-chart-grid">
-        <section className="data-chart-card"><h3 className="data-chart-title">Product Category Mix</h3><div className="data-chart-wrap"><ResponsiveContainer width="100%" height="100%"><PieChart><Pie data={Object.values((data.rows||[]).reduce((a:any,p:any)=>{const k=p.category||'Other';a[k]=a[k]||{name:k,value:0};a[k].value+=1;return a;},{}))} dataKey="value" nameKey="name" innerRadius={45} outerRadius={76} paddingAngle={3}>{Object.values((data.rows||[]).reduce((a:any,p:any)=>{const k=p.category||'Other';a[k]=a[k]||{name:k,value:0};a[k].value+=1;return a;},{})).map((_:any,i:number)=><Cell key={i} fill={CHART_COLORS[i%CHART_COLORS.length]}/>)}</Pie><Tooltip {...chartTooltip}/><Legend/></PieChart></ResponsiveContainer></div></section>
-        <section className="data-chart-card"><h3 className="data-chart-title">Units Sold by Category</h3><div className="data-chart-wrap"><ResponsiveContainer width="100%" height="100%"><BarChart data={Object.values((data.rows||[]).reduce((a:any,p:any)=>{const k=p.category||'Other';a[k]=a[k]||{category:k,units:0};a[k].units+=Number(p.total_sold_qty||0);return a;},{})).sort((a:any,b:any)=>b.units-a.units).slice(0,8)}><CartesianGrid stroke="#E9E0D9" vertical={false}/><XAxis dataKey="category" tick={{fill:'#806F70',fontSize:10}}/><YAxis tick={{fill:'#806F70',fontSize:10}}/><Tooltip {...chartTooltip}/><Bar dataKey="units" name="Units Sold" fill="#9B6A70" radius={[6,6,0,0]}/></BarChart></ResponsiveContainer></div></section>
-        <section className="data-chart-card"><h3 className="data-chart-title">Product Revenue by Category</h3><div className="data-chart-wrap"><ResponsiveContainer width="100%" height="100%"><BarChart data={Object.values((data.rows||[]).reduce((a:any,p:any)=>{const k=p.category||'Other';a[k]=a[k]||{category:k,revenue:0};a[k].revenue+=Number(p.selling_price||0)*Number(p.total_sold_qty||0);return a;},{})).sort((a:any,b:any)=>b.revenue-a.revenue).slice(0,8)}><CartesianGrid stroke="#E9E0D9" vertical={false}/><XAxis dataKey="category" tick={{fill:'#806F70',fontSize:10}}/><YAxis tick={{fill:'#806F70',fontSize:10}}/><Tooltip {...chartTooltip}/><Bar dataKey="revenue" name="Product Revenue" fill="#B98572" radius={[6,6,0,0]}/></BarChart></ResponsiveContainer></div></section>
-      </div>
       <div className="card" style={{ marginBottom: 16 }}>
         <div className="filter-bar" style={{ marginBottom: 0 }}>
           <input className="input" placeholder="Search product, supplier, city, theme..." value={search} onChange={(e) => setSearch(e.target.value)} style={{ minWidth: 260 }} />

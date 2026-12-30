@@ -15,7 +15,7 @@ import {
 import { Sparkles, TrendingUp, AlertTriangle, ArrowLeftRight, PackageCheck } from 'lucide-react';
 import { fmtINR, fmtNum } from '../api';
 
-const COLORS = ['#542D38', '#059669', '#d97706', '#dc2626', '#0ea5e9', '#8b5cf6'];
+const COLORS = ['#4f46e5', '#059669', '#d97706', '#dc2626', '#0ea5e9', '#8b5cf6'];
 
 export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab: string) => void }) {
   if (!data) return <div className="empty-state">Loading dashboard analytics...</div>;
@@ -26,7 +26,7 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
     <div>
       {data.executive_summary && (
         <div className="summary-banner">
-          <Sparkles size={20} color="#542D38" style={{ flexShrink: 0, marginTop: 2 }} />
+          <Sparkles size={20} color="#4f46e5" style={{ flexShrink: 0, marginTop: 2 }} />
           <div>
             <strong>Executive Summary (Backend-Verified Figures)</strong>
             <p>{data.executive_summary}</p>
@@ -83,7 +83,7 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
               <h3 className="card-title">Monthly Revenue &amp; Gross Profit</h3>
               <p className="card-sub">Merchandise sales excluding freight &amp; charges</p>
             </div>
-            <TrendingUp size={18} color="#542D38" />
+            <TrendingUp size={18} color="#4f46e5" />
           </div>
           <div style={{ width: '100%', height: 280 }}>
             <ResponsiveContainer>
@@ -93,7 +93,7 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
                 <YAxis fontSize={11} tickFormatter={(v) => `₹${(v / 100000).toFixed(0)}L`} />
                 <Tooltip formatter={(v: any) => fmtINR(v)} />
                 <Legend />
-                <Line type="monotone" dataKey="revenue" name="Revenue" stroke="#542D38" strokeWidth={2.5} dot={false} />
+                <Line type="monotone" dataKey="revenue" name="Revenue" stroke="#4f46e5" strokeWidth={2.5} dot={false} />
                 <Line type="monotone" dataKey="gross_profit" name="Gross Profit" stroke="#059669" strokeWidth={2} dot={false} />
               </LineChart>
             </ResponsiveContainer>
@@ -170,7 +170,7 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
             <div style={{ padding: 12, background: '#f8fafc', borderRadius: 8, border: '1px solid #e2e8f0' }}>
               <div style={{ fontSize: 11, color: '#64748b', fontWeight: 600 }}>TRANSFERS RECOMMENDED</div>
               <div style={{ fontSize: 20, fontWeight: 800, marginTop: 4 }}>
-                <ArrowLeftRight size={16} color="#542D38" style={{ marginRight: 6 }} />
+                <ArrowLeftRight size={16} color="#4f46e5" style={{ marginRight: 6 }} />
                 {k.transfers_count || 0}
               </div>
             </div>

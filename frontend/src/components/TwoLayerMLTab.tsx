@@ -168,7 +168,7 @@ export function TwoLayerMLTab() {
       {/* Active Production Model Banner */}
       <div className="summary-banner" style={{ alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap' }}>
         <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-          <Layers size={22} color="#542D38" />
+          <Layers size={22} color="#4f46e5" />
           <div>
             <strong>Two-Layer ML Production Model (Tally Historical + ERP Current)</strong>
             <p style={{ margin: '2px 0 0' }}>
@@ -404,7 +404,7 @@ export function TwoLayerMLTab() {
                 <span className={`badge ${r.status === 'completed' ? 'badge-green' : r.status === 'failed' ? 'badge-red' : 'badge-indigo'}`}>{r.status}</span>
               </div>
               <div style={{ height: 6, borderRadius: 99, background: '#e2e8f0', margin: '8px 0', overflow: 'hidden' }}>
-                <div style={{ width: `${r.progress_pct}%`, height: '100%', background: r.status === 'failed' ? '#dc2626' : '#542D38', transition: 'width 0.3s ease' }} />
+                <div style={{ width: `${r.progress_pct}%`, height: '100%', background: r.status === 'failed' ? '#dc2626' : '#4f46e5', transition: 'width 0.3s ease' }} />
               </div>
               <div style={{ fontSize: 11.5, color: '#475569', fontFamily: 'monospace', maxHeight: 110, overflowY: 'auto' }}>
                 {(r.logs || []).map((l: string, i: number) => <div key={i}>{l}</div>)}
@@ -452,8 +452,8 @@ export function TwoLayerMLTab() {
                   <Tooltip />
                   <Legend />
                   <Bar dataKey="lower_qty" name="Lower Bound (Units)" fill="#cbd5e1" />
-                  <Bar dataKey="forecast_qty" name="Forecast (Units)" fill="#542D38" />
-                  <Bar dataKey="upper_qty" name="Upper Bound (Units)" fill="#C49A7A" />
+                  <Bar dataKey="forecast_qty" name="Forecast (Units)" fill="#4f46e5" />
+                  <Bar dataKey="upper_qty" name="Upper Bound (Units)" fill="#a5b4fc" />
                 </BarChart>
               </ResponsiveContainer>
             </div>

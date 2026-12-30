@@ -1,10 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { Bar, BarChart, CartesianGrid, Cell, Legend, Line, LineChart, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { UploadCloud, Play, CheckCircle2, RefreshCw } from 'lucide-react';
 import { apiGet, apiPost, apiUpload, fmtINR, fmtNum } from '../api';
-
-const CHART_COLORS = ['#542D38', '#9B6A70', '#C49A7A', '#B98572', '#D7BDAA', '#E2CFC2'];
-const chartTooltip = { contentStyle: { background: '#FFFFFF', border: '1px solid #E8DED6', borderRadius: 12, color: '#34252A', boxShadow: '0 8px 24px rgba(73,43,46,.10)' }, itemStyle: { color: '#542D38' } };
 
 export function PipelineTab({ onPipelineComplete }: { onPipelineComplete: () => void }) {
   const [status, setStatus] = useState<any>(null);
@@ -86,7 +82,7 @@ export function PipelineTab({ onPipelineComplete }: { onPipelineComplete: () => 
               <h3 className="card-title">Upload Excel File</h3>
               <p className="card-sub">Supports Sales, Inward, Stock, Product, Supplier &amp; Returns</p>
             </div>
-            <UploadCloud size={18} color="#542D38" />
+            <UploadCloud size={18} color="#4f46e5" />
           </div>
           <div className="filter-bar">
             <select className="select" value={uploadType} onChange={(e) => setUploadType(e.target.value)}>
@@ -192,17 +188,6 @@ export function SalesTab() {
           </p>
         </div>
       </div>
-      <div className="kpi-grid">
-        <div className="kpi-card"><div className="kpi-label">Total Revenue</div><div className="kpi-value">{fmtINR(data.summary?.total_revenue)}</div></div>
-        <div className="kpi-card"><div className="kpi-label">Units Sold</div><div className="kpi-value">{fmtNum(data.summary?.total_qty)}</div></div>
-        <div className="kpi-card"><div className="kpi-label">Average Margin</div><div className="kpi-value">{Number(data.summary?.avg_margin_pct || 0).toFixed(1)}%</div></div>
-        <div className="kpi-card"><div className="kpi-label">Sales Records</div><div className="kpi-value">{fmtNum(data.total_rows)}</div></div>
-      </div>
-      <div className="data-chart-grid">
-        <section className="data-chart-card"><h3 className="data-chart-title">Revenue Trend</h3><div className="data-chart-wrap"><ResponsiveContainer width="100%" height="100%"><LineChart data={Object.values((data.rows || []).reduce((a: any, r: any) => { const k = String(r.date || 'Unknown').slice(0, 10); a[k] = a[k] || { period: k, revenue: 0 }; a[k].revenue += Number(r.revenue || 0); return a; }, {})).sort((a: any, b: any) => a.period.localeCompare(b.period))}><CartesianGrid stroke="#E9E0D9" vertical={false}/><XAxis dataKey="period" tick={{ fill: '#806F70', fontSize: 10 }}/><YAxis tick={{ fill: '#806F70', fontSize: 10 }}/><Tooltip {...chartTooltip}/><Line type="monotone" dataKey="revenue" name="Revenue" stroke="#9B6A70" strokeWidth={3} dot={false}/></LineChart></ResponsiveContainer></div></section>
-        <section className="data-chart-card"><h3 className="data-chart-title">Revenue by Category</h3><div className="data-chart-wrap"><ResponsiveContainer width="100%" height="100%"><BarChart data={Object.values((data.rows || []).reduce((a: any, r: any) => { const k = r.category || 'Other'; a[k] = a[k] || { category: k, revenue: 0 }; a[k].revenue += Number(r.revenue || 0); return a; }, {})).sort((a: any, b: any) => b.revenue-a.revenue).slice(0,8)}><CartesianGrid stroke="#E9E0D9" vertical={false}/><XAxis dataKey="category" tick={{ fill: '#806F70', fontSize: 10 }}/><YAxis tick={{ fill: '#806F70', fontSize: 10 }}/><Tooltip {...chartTooltip}/><Bar dataKey="revenue" name="Revenue" fill="#542D38" radius={[6,6,0,0]}/></BarChart></ResponsiveContainer></div></section>
-        <section className="data-chart-card"><h3 className="data-chart-title">Units Sold &amp; Margin</h3><div className="data-chart-wrap"><ResponsiveContainer width="100%" height="100%"><BarChart data={Object.values((data.rows || []).reduce((a: any, r: any) => { const k=String(r.date||'Unknown').slice(0,10); a[k]=a[k]||{period:k,units:0,marginTotal:0,count:0}; a[k].units+=Number(r.qty||0); a[k].marginTotal+=Number(r.gross_margin_pct||0); a[k].count+=1; return a; }, {})).sort((a:any,b:any)=>a.period.localeCompare(b.period)).slice(-12).map((r:any)=>({...r,margin:r.count?r.marginTotal/r.count:0}))}><CartesianGrid stroke="#E9E0D9" vertical={false}/><XAxis dataKey="period" tick={{fill:'#DCC8C8',fontSize:10}}/><YAxis yAxisId="units" tick={{fill:'#DCC8C8',fontSize:10}}/><YAxis yAxisId="margin" orientation="right" tick={{fill:'#DCC8C8',fontSize:10}}/><Tooltip {...chartTooltip}/><Legend/><Bar yAxisId="units" dataKey="units" name="Units" fill="#C49A7A" radius={[5,5,0,0]}/><Line yAxisId="margin" type="monotone" dataKey="margin" name="Avg Margin %" stroke="#B98572" strokeWidth={2}/></BarChart></ResponsiveContainer></div></section>
-      </div>
       <div className="filter-bar">
         <input className="input" placeholder="Search product, supplier, bill..." value={search} onChange={(e) => setSearch(e.target.value)} />
         <select className="select" value={storeFilter} onChange={(e) => setStoreFilter(e.target.value)}>
@@ -305,14 +290,22 @@ export function InwardPaymentsTab() {
             </div>
           </div>
           <div className="kpi-grid" style={{ marginBottom: 14 }}>
-            <div className="kpi-card"><div className="kpi-label">Total Inward Bills</div><div className="kpi-value">{fmtNum(payData.summary?.total_bills)}</div></div>
-            <div className="kpi-card"><div className="kpi-label">Overdue (Estimated)</div><div className="kpi-value">{fmtINR(payData.summary?.overdue_amount)}</div></div>
-            <div className="kpi-card"><div className="kpi-label">Due ≤ 30 Days</div><div className="kpi-value">{fmtINR(payData.summary?.due_30_amount)}</div></div>
-            <div className="kpi-card"><div className="kpi-label">Marked Paid / Unpaid</div><div className="kpi-value">{payData.summary?.paid_count || 0} / {payData.summary?.unpaid_count || 0}</div></div>
-          </div>
-          <div className="data-chart-grid">
-            <section className="data-chart-card"><h3 className="data-chart-title">Payment Status</h3><div className="data-chart-wrap"><ResponsiveContainer width="100%" height="100%"><PieChart><Pie data={[{name:'Paid',value:Number(payData.summary?.paid_count||0)},{name:'Unpaid',value:Number(payData.summary?.unpaid_count||0)}]} dataKey="value" nameKey="name" innerRadius={48} outerRadius={78} paddingAngle={4}><Cell fill="#542D38"/><Cell fill="#B98572"/></Pie><Tooltip {...chartTooltip}/><Legend/></PieChart></ResponsiveContainer></div></section>
-            <section className="data-chart-card"><h3 className="data-chart-title">Payment Due Overview</h3><div className="data-chart-wrap"><ResponsiveContainer width="100%" height="100%"><BarChart data={[{type:'Overdue',amount:Number(payData.summary?.overdue_amount||0)},{type:'Due ≤30d',amount:Number(payData.summary?.due_30_amount||0)}]}><CartesianGrid stroke="#E9E0D9" vertical={false}/><XAxis dataKey="type" tick={{fill:'#DCC8C8',fontSize:10}}/><YAxis tick={{fill:'#DCC8C8',fontSize:10}}/><Tooltip {...chartTooltip}/><Bar dataKey="amount" name="Amount" fill="#9B6A70" radius={[6,6,0,0]}/></BarChart></ResponsiveContainer></div></section>
+            <div className="kpi-card">
+              <div className="kpi-label">Total Inward Bills</div>
+              <div className="kpi-value">{fmtNum(payData.summary?.total_bills)}</div>
+            </div>
+            <div className="kpi-card">
+              <div className="kpi-label">Overdue (Estimated)</div>
+              <div className="kpi-value" style={{ color: '#dc2626' }}>{fmtINR(payData.summary?.overdue_amount)}</div>
+            </div>
+            <div className="kpi-card">
+              <div className="kpi-label">Due ≤ 30 Days</div>
+              <div className="kpi-value" style={{ color: '#d97706' }}>{fmtINR(payData.summary?.due_30_amount)}</div>
+            </div>
+            <div className="kpi-card">
+              <div className="kpi-label">Marked Paid / Unpaid</div>
+              <div className="kpi-value">{payData.summary?.paid_count || 0} / {payData.summary?.unpaid_count || 0}</div>
+            </div>
           </div>
           <div className="filter-bar">
             <input className="input" placeholder="Search supplier or inward no..." value={search} onChange={(e) => setSearch(e.target.value)} />
@@ -362,16 +355,6 @@ export function InwardPaymentsTab() {
 
       {subTab === 'inward' && (
         <div className="card">
-          <div className="kpi-grid" style={{ marginBottom: 16 }}>
-            <div className="kpi-card"><div className="kpi-label">Inward Records</div><div className="kpi-value">{fmtNum(iwData.rows?.length || 0)}</div></div>
-            <div className="kpi-card"><div className="kpi-label">Total Inward Cost</div><div className="kpi-value">{fmtINR((iwData.rows || []).reduce((sum: number, r: any) => sum + Number(r.total_cost || 0), 0))}</div></div>
-            <div className="kpi-card"><div className="kpi-label">Transfers</div><div className="kpi-value">{fmtNum(iwData.transfer_count || 0)}</div></div>
-            <div className="kpi-card"><div className="kpi-label">Charges</div><div className="kpi-value">{fmtNum(iwData.charge_count || 0)}</div></div>
-          </div>
-          <div className="data-chart-grid">
-            <section className="data-chart-card"><h3 className="data-chart-title">Inward Cost by Store</h3><div className="data-chart-wrap"><ResponsiveContainer width="100%" height="100%"><BarChart data={Object.values((iwData.rows||[]).reduce((a:any,r:any)=>{const k=r.store||'Unknown';a[k]=a[k]||{store:k,cost:0};a[k].cost+=Number(r.total_cost||0);return a;},{}))}><CartesianGrid stroke="#E9E0D9" vertical={false}/><XAxis dataKey="store" tick={{fill:'#DCC8C8',fontSize:10}}/><YAxis tick={{fill:'#DCC8C8',fontSize:10}}/><Tooltip {...chartTooltip}/><Bar dataKey="cost" name="Inward Cost" fill="#C49A7A" radius={[6,6,0,0]}/></BarChart></ResponsiveContainer></div></section>
-            <section className="data-chart-card"><h3 className="data-chart-title">Inward Record Mix</h3><div className="data-chart-wrap"><ResponsiveContainer width="100%" height="100%"><PieChart><Pie data={[{name:'Transfers',value:Number(iwData.transfer_count||0)},{name:'Charges',value:Number(iwData.charge_count||0)},{name:'Merchandise',value:Math.max(0,(iwData.rows||[]).length-Number(iwData.transfer_count||0)-Number(iwData.charge_count||0))}]} dataKey="value" nameKey="name" innerRadius={48} outerRadius={78} paddingAngle={4}><Cell fill="#542D38"/><Cell fill="#B98572"/><Cell fill="#D7BDAA"/></Pie><Tooltip {...chartTooltip}/><Legend/></PieChart></ResponsiveContainer></div></section>
-          </div>
           <div className="filter-bar">
             <input className="input" placeholder="Search inward no, supplier, product..." value={search} onChange={(e) => setSearch(e.target.value)} />
             <label style={{ fontSize: 13, display: 'flex', alignItems: 'center', gap: 6 }}>
@@ -447,10 +430,6 @@ export function StockTab() {
         ))}
       </div>
 
-      <div className="data-chart-grid">
-        <section className="data-chart-card"><h3 className="data-chart-title">Stock Value by Store</h3><div className="data-chart-wrap"><ResponsiveContainer width="100%" height="100%"><BarChart data={data.by_store || []}><CartesianGrid stroke="#E9E0D9" vertical={false}/><XAxis dataKey="store" tick={{ fill: '#806F70', fontSize: 10 }}/><YAxis tick={{ fill: '#806F70', fontSize: 10 }}/><Tooltip {...chartTooltip}/><Bar dataKey="stock_value" name="Stock Value" fill="#9B6A70" radius={[6,6,0,0]}/></BarChart></ResponsiveContainer></div></section>
-        <section className="data-chart-card"><h3 className="data-chart-title">Stock Ageing</h3><div className="data-chart-wrap"><ResponsiveContainer width="100%" height="100%"><BarChart data={Object.values((data.rows || []).reduce((a: any, r: any) => { const age=Number(r.stock_age_months || 0); const k=age<=3?'0–3m':age<=6?'4–6m':age<=12?'7–12m':'12m+'; a[k]=a[k]||{age:k,units:0}; a[k].units+=Number(r.stock_on_hand||0); return a; }, {}))}><CartesianGrid stroke="#E9E0D9" vertical={false}/><XAxis dataKey="age" tick={{ fill: '#806F70', fontSize: 10 }}/><YAxis tick={{ fill: '#806F70', fontSize: 10 }}/><Tooltip {...chartTooltip}/><Bar dataKey="units" name="Units" fill="#C49A7A" radius={[6,6,0,0]}/></BarChart></ResponsiveContainer></div></section>
-      </div>
       <div className="card">
         <div className="filter-bar">
           <input className="input" placeholder="Search product or supplier..." value={search} onChange={(e) => setSearch(e.target.value)} />
