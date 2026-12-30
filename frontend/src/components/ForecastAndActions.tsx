@@ -98,7 +98,7 @@ export function ForecastTab() {
                 <XAxis dataKey="period" fontSize={10.5} />
                 <YAxis fontSize={11} tickFormatter={(v) => `₹${(v / 1000).toFixed(0)}k`} />
                 <Tooltip formatter={(v: any) => fmtINR(v)} />
-                <Area type="monotone" dataKey="forecast_revenue" name="Forecast Revenue" stroke="#6C5CE7" fill="#DCD6FF" strokeWidth={2} />
+                <Area type="monotone" dataKey="forecast_revenue" name="Forecast Revenue" stroke="#4f46e5" fill="#eef2ff" strokeWidth={2} />
               </AreaChart>
             </ResponsiveContainer>
           </div>
@@ -118,7 +118,7 @@ export function ForecastTab() {
                 <XAxis type="number" fontSize={10.5} tickFormatter={(v) => `₹${(v / 1000).toFixed(0)}k`} />
                 <YAxis type="category" dataKey={groupBy} width={110} fontSize={10.5} />
                 <Tooltip formatter={(v: any) => fmtINR(v)} />
-                <Bar dataKey="forecast_revenue" name="Revenue" fill="#00B894" radius={[0, 6, 6, 0]} />
+                <Bar dataKey="forecast_revenue" name="Revenue" fill="#059669" radius={[0, 6, 6, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
