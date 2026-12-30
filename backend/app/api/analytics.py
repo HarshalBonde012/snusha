@@ -185,6 +185,13 @@ def get_stock(
             skus=("product", "nunique"),
         ).round(2)
     )
+    category_split = records_clean(df.groupby("category", as_index=False).agg(
+        units=("stock_on_hand", "sum"), stock_value=("stock_value", "sum"),
+        potential_revenue=("potential_revenue", "sum"), skus=("product", "nunique"),
+    ).sort_values("stock_value", ascending=False).round(2))
+    age_split = records_clean(df.groupby("stock_age_months", as_index=False).agg(
+        units=("stock_on_hand", "sum"), stock_value=("stock_value", "sum"),
+    ).sort_values("stock_age_months").round(2))
     if store_filter:
         df = df[df["store"] == store_filter]
     if category:
@@ -201,6 +208,8 @@ def get_stock(
         "total_units": int(df["stock_on_hand"].sum()),
         "total_value": round(float(df["stock_value"].sum()), 2),
         "by_store": by_store,
+        "category_split": category_split,
+        "age_split": age_split,
         "stores": stores_list,
         "categories": cats_list,
         "rows": records_clean(df.head(limit)),
@@ -219,6 +228,17 @@ def get_products(
     if df.empty:
         return {"total_rows": 0, "rows": [], "categories": []}
     cats = sorted(df["category"].dropna().unique().tolist())
+    summary = {
+        "total_products": int(df["product"].nunique()),
+        "total_categories": int(df["category"].nunique()),
+        "total_sold_qty": int(df["total_sold_qty"].sum()),
+        "total_revenue": round(float(df["total_revenue"].sum()), 2),
+        "avg_selling_price": round(float(df["selling_price"].mean()), 2) if len(df) else 0.0,
+    }
+    category_summary = records_clean(df.groupby("category", as_index=False).agg(
+        products=("product", "nunique"), sold_qty=("total_sold_qty", "sum"),
+        revenue=("total_revenue", "sum"),
+    ).sort_values("revenue", ascending=False).round(2))
     if category:
         df = df[df["category"] == category]
     if search:
@@ -235,7 +255,7 @@ def get_products(
         for r in rows:
             for hidden in ("unit_cost", "gross_margin_pct", "supplier", "supplier_city"):
                 r.pop(hidden, None)
-    return {"total_rows": int(len(df)), "categories": cats, "rows": rows}
+    return {"total_rows": int(len(df)), "categories": cats, "summary": summary, "category_summary": category_summary, "rows": rows}
 
 
 @router.patch("/products/{product_name:path}")
