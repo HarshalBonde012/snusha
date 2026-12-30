@@ -14,11 +14,6 @@ import {
   FileSpreadsheet,
   FileText,
   Layers,
-  Search,
-  Bell,
-  ChevronDown,
-  Sparkles,
-  CircleHelp,
 } from 'lucide-react';
 import { apiGet } from './api';
 import { OverviewTab } from './components/OverviewTab';
@@ -40,13 +35,13 @@ const NAV = [
   { id: 'two-layer', label: 'Two-Layer ML Lab', icon: Layers, section: 'Intelligence' },
   { id: 'actions', label: 'Actions Center', icon: Zap, section: 'Intelligence' },
   { id: 'reports', label: 'Report Builder', icon: FileBarChart2, section: 'Output' },
+  { id: 'chat', label: 'AI Assistant', icon: MessageSquareText, section: 'Output' },
 ];
 
 export default function App() {
   const [tab, setTab] = useState('overview');
   const [dashboard, setDashboard] = useState<any>(null);
   const [health, setHealth] = useState<any>(null);
-  const [navSearch, setNavSearch] = useState('');
 
   const loadDashboard = () => {
     apiGet('/dashboard').then(setDashboard).catch(() => {});
@@ -57,7 +52,6 @@ export default function App() {
 
   const current = NAV.find((n) => n.id === tab) || NAV[0];
   let lastSection = '';
-  const visibleNav = NAV.filter((item) => `${item.label} ${item.section}`.toLowerCase().includes(navSearch.toLowerCase()));
 
   return (
     <div className="app-shell">
@@ -70,9 +64,7 @@ export default function App() {
           </div>
         </div>
 
-        <div className="sidebar-workspace-label">WORKSPACE</div>
-        <nav className="sidebar-navigation" aria-label="Main navigation">
-        {visibleNav.map((item) => {
+        {NAV.map((item) => {
           const Icon = item.icon;
           const showSection = item.section !== lastSection;
           lastSection = item.section;
@@ -87,28 +79,22 @@ export default function App() {
           );
         })}
 
-        {visibleNav.length === 0 && <div className="nav-empty">No matching pages</div>}
-        </nav>
-
         <div className="sidebar-footer">
           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
             <span style={{ width: 8, height: 8, borderRadius: '50%', background: health?.pipeline_ready ? '#10b981' : '#f59e0b', display: 'inline-block' }} />
-            <span>{health?.pipeline_ready ? 'All systems operational' : 'Platform connected'}</span>
+            <span>{health?.pipeline_ready ? 'Pipeline D0–D4 Ready' : 'API Connected'}</span>
           </div>
-          <div style={{ marginTop: 4, fontSize: 10, color: '#8b96aa' }}>SNUSHA Intelligence · v{health?.version || '1.0.0'}</div>
+          <div style={{ marginTop: 4, fontSize: 11, color: '#64748b' }}>v{health?.version || '1.0.0'} · 2 Stores Active</div>
         </div>
       </aside>
 
       <div className="main-area">
         <header className="topbar">
           <div className="topbar-title">
-            <span className="eyebrow">SNUSHA / WORKSPACE</span>
             <h2>{current.label}</h2>
-            <p>Retail intelligence · Business performance</p>
+            <p>SNUSHA &amp; SNUSHA DESIGNER · Forecasting, Transfers, Suppliers &amp; Liquidation</p>
           </div>
           <div className="topbar-actions">
-            <label className="topbar-search"><Search size={16} /><input value={navSearch} onChange={(e) => setNavSearch(e.target.value)} placeholder="Search pages..." aria-label="Search navigation" /></label>
-            <button className="icon-action" aria-label="Notifications"><Bell size={17} /><span /></button>
             <a className="btn btn-sm" href="/api/v1/reports/export/excel" download>
               <FileSpreadsheet size={14} /> Excel
             </a>
@@ -116,9 +102,8 @@ export default function App() {
               <FileText size={14} /> PDF
             </a>
             <button className="btn btn-primary btn-sm" onClick={() => setTab('chat')}>
-              <Sparkles size={14} /> Ask AI
+              <MessageSquareText size={14} /> Ask AI
             </button>
-            <button className="icon-action help-action" aria-label="Help and guidance" title="Help and guidance" onClick={() => setTab('chat')}><CircleHelp size={16}/></button>
           </div>
         </header>
 
