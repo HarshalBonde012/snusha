@@ -1211,15 +1211,8 @@ tr:hover td{background:#fafaff}
  --glass-border:rgba(255,255,255,.78);
  --glass-shadow:0 18px 48px rgba(58,67,130,.10),0 3px 12px rgba(58,67,130,.055);
 }
-html,body{background:#f3f5ff}
-body{
- background:
- radial-gradient(ellipse at 8% 8%,rgba(108,92,231,.13),transparent 30%),
- radial-gradient(ellipse at 92% 16%,rgba(0,206,201,.10),transparent 27%),
- radial-gradient(ellipse at 78% 88%,rgba(232,67,147,.09),transparent 30%),
- linear-gradient(135deg,#f6f7ff 0%,#f2f5ff 48%,#f8f4ff 100%);
- background-attachment:fixed;
-}
+html,body{background:#f2f4f8}
+body{background:#f2f4f8;background-attachment:fixed}
 .app-shell,.main-area{background:transparent}
 .sidebar{
  background:rgba(255,255,255,.72);
@@ -1237,7 +1230,7 @@ body{
 }
 .content{position:relative}
 .card,.kpi-card,.product-card,.overview-ref-metric,.overview-ref-summary{
- background:rgba(255,255,255,.70);
+ background:rgba(255,255,255,.48);
  border:1px solid rgba(255,255,255,.92);
  box-shadow:var(--glass-shadow),inset 0 1px 0 rgba(255,255,255,.95);
  backdrop-filter:blur(18px) saturate(155%);
@@ -1258,10 +1251,10 @@ body{
 .kpi-card:nth-child(4n+2) .kpi-value{color:#00a98b}
 .kpi-card:nth-child(4n+3) .kpi-value{color:#e56b91}
 .kpi-card:nth-child(4n) .kpi-value{color:#df9a32}
-.overview-ref-metric:nth-child(1){background:linear-gradient(145deg,rgba(255,255,255,.84),rgba(232,229,255,.72))}
-.overview-ref-metric:nth-child(2){background:linear-gradient(145deg,rgba(255,255,255,.84),rgba(224,250,244,.72))}
-.overview-ref-metric:nth-child(3){background:linear-gradient(145deg,rgba(255,255,255,.84),rgba(255,235,242,.72))}
-.overview-ref-metric:nth-child(4){background:linear-gradient(145deg,rgba(255,255,255,.84),rgba(255,245,224,.76))}
+.overview-ref-metric:nth-child(1){background:rgba(238,236,255,.48)}
+.overview-ref-metric:nth-child(2){background:rgba(226,249,244,.48)}
+.overview-ref-metric:nth-child(3){background:rgba(255,235,242,.48)}
+.overview-ref-metric:nth-child(4){background:rgba(255,245,224,.52)}
 .overview-ref-summary{background:linear-gradient(105deg,rgba(236,233,255,.82),rgba(255,255,255,.72),rgba(225,250,247,.72))}
 .table-wrap{
  background:rgba(255,255,255,.72);
