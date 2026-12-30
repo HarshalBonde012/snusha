@@ -38,7 +38,6 @@ const NAV = [
   { id: 'two-layer', label: 'Two-Layer ML Lab', icon: Layers, section: 'Intelligence' },
   { id: 'actions', label: 'Actions Center', icon: Zap, section: 'Intelligence' },
   { id: 'reports', label: 'Report Builder', icon: FileBarChart2, section: 'Output' },
-  { id: 'chat', label: 'AI Assistant', icon: MessageSquareText, section: 'Output' },
 ];
 
 export default function App() {
