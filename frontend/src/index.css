@@ -710,13 +710,3 @@ tr:hover td { background: #FAF7F3; }
   color: var(--text) !important;
   box-shadow: 0 8px 24px rgba(73,43,46,.10);
 }
-@media (max-width: 760px) {
-  .sidebar { width: 76px; min-width: 76px; padding: 16px 8px; }
-  .brand { justify-content: center; padding: 4px 0 16px; }
-  .brand > div:last-child, .nav-section, .nav-item:not(.active) { }
-  .nav-item { justify-content: center; gap: 0; font-size: 0; padding: 11px 8px; }
-  .nav-item svg { flex: 0 0 auto; }
-  .sidebar-footer { display: none; }
-  .topbar { padding: 12px 16px; }
-  .content { padding: 18px 14px 30px; }
-}
