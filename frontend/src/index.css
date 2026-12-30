@@ -1556,3 +1556,38 @@ body{margin:0!important}
 .table-wrap th{background:rgba(235,235,247,.78)!important;color:#55576d!important}
 .table-wrap td{color:#45475b!important}
 .card p,.card span,.card label,.kpi-note,.overview-ref-summary{color:inherit}
+
+
+/* SOFT IRIDESCENT GLASS RIM — faded colour, glossy reflection */
+.card::before,.kpi-card::before,.overview-ref-metric::before,
+.product-card::before,.table-wrap::before,.summary-banner::before,
+.step-card::before,.domain-page .card::before,.sales-page .card::before,
+.domain-chart-grid>.card::before,.sales-chart-grid>.card::before{
+ height:2px!important;
+ background:linear-gradient(90deg,
+  rgba(167,139,250,.10) 0%,
+  rgba(167,139,250,.52) 18%,
+  rgba(125,211,252,.48) 36%,
+  rgba(110,231,183,.42) 54%,
+  rgba(253,224,155,.45) 72%,
+  rgba(249,168,212,.48) 88%,
+  rgba(196,181,253,.10) 100%)!important;
+ opacity:.62!important;
+ box-shadow:0 0 7px rgba(196,181,253,.16),0 1px 5px rgba(255,255,255,.75)!important;
+ filter:blur(.15px)!important;
+}
+.card,.kpi-card,.overview-ref-metric,.overview-ref-summary,.product-card,
+.table-wrap,.summary-banner,.step-card,.domain-page .card,.sales-page .card,
+.domain-chart-grid>.card,.sales-chart-grid>.card{
+ box-shadow:
+  0 16px 38px rgba(45,55,100,.085),
+  0 2px 9px rgba(160,150,190,.045),
+  inset 0 1px 0 rgba(255,255,255,.96),
+  inset 0 0 24px rgba(255,255,255,.12)!important;
+}
+.card::after,.kpi-card::after,.overview-ref-metric::after,.product-card::after{
+ background:
+  radial-gradient(ellipse at 18% 0%,rgba(255,255,255,.48),transparent 48%),
+  linear-gradient(120deg,rgba(255,255,255,.12),transparent 42%,transparent 70%,rgba(255,255,255,.08))!important;
+ opacity:.72!important;
+}
