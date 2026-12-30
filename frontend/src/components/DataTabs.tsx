@@ -286,6 +286,8 @@ export function InwardPaymentsTab() {
         </button>
       </div>
 
+      {subTab === 'payments' && <AnalyticsPanel title="Payment overview" subtitle="Payment status and supplier dues" mix={Object.entries((payData.rows || []).reduce((a: any,r: any)=>{const k=r.payment_status||'Unknown';a[k]=(a[k]||0)+1;return a;},{})).map(([name,value])=>({name,value:Number(value)})) as any[]} bars={Object.values((payData.rows || []).reduce((a: any,r: any)=>{const k=r.supplier||'Unknown';a[k] ||= {name:k,value:0};a[k].value+=Number(r.amount_due||0);return a;},{})).sort((x:any,y:any)=>y.value-x.value).slice(0,7) as any[]} mixLabel="Bills by payment status" barLabel="Amount due by supplier" currency />}
+      {subTab === 'inward' && <AnalyticsPanel title="Inward activity overview" subtitle="Inward cost, store contribution and record types" bars={Object.values((iwData.rows || []).reduce((a: any,r: any)=>{const k=r.store||'Unknown';a[k] ||= {name:k,value:0};a[k].value+=Number(r.total_cost||0);return a;},{})) as any[]} mix={Object.entries((iwData.rows || []).reduce((a: any,r: any)=>{const k=r.is_transfer?'Transfer':r.is_charge?'Charge':'Merchandise';a[k]=(a[k]||0)+1;return a;},{})).map(([name,value])=>({name,value:Number(value)})) as any[]} barLabel="Inward cost by store" mixLabel="Inward record mix" currency />}
       {subTab === 'payments' && (
         <div className="card">
           <div className="card-header">
@@ -415,8 +417,12 @@ export function StockTab() {
     apiGet(`/stock?${q.toString()}`).then(setData).catch(() => {});
   }, [storeFilter, search]);
 
+  const stockMix = Object.values((data.rows || []).reduce((a: any,r: any)=>{const k=r.category||'Other';a[k] ||= {name:k,value:0};a[k].value+=Number(r.stock_value||0);return a;},{}));
+  const stockBars = (data.by_store || []).map((r: any)=>({name:r.store||'Store',value:Number(r.stock_value||0)}));
+  const stockAge = Object.values((data.rows || []).reduce((a: any,r: any)=>{const age=Number(r.stock_age_months||0);const k=age<=3?'0–3 mo':age<=6?'4–6 mo':age<=12?'7–12 mo':'12+ mo';a[k] ||= {name:k,value:0};a[k].value+=Number(r.stock_value||0);return a;},{}));
   return (
     <div>
+      <AnalyticsPanel title="Stock & valuation overview" subtitle="Store-wise value, category mix and stock ageing" mix={stockMix as any[]} bars={stockBars as any[]} trend={stockAge as any[]} mixLabel="Stock value by category" barLabel="Store-wise valuation" trendLabel="Stock ageing value" currency />
       <div className="kpi-grid">
         <div className="kpi-card">
           <div className="kpi-label">Total Stock Units</div>
