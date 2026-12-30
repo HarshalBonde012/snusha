@@ -1442,3 +1442,19 @@ body{
  .app-shell{margin:0;padding:6px;border-radius:0;gap:6px}
  .sidebar,.topbar{border-radius:16px}
 }
+
+
+/* EYE-COMFORT BACKDROP — retain liquid-glass panels, remove blue glare */
+html,body,#root{background:#e9e8ee!important}
+body{
+ background:
+  radial-gradient(ellipse at 10% 8%,rgba(218,211,235,.62) 0%,transparent 42%),
+  radial-gradient(ellipse at 92% 18%,rgba(239,222,216,.52) 0%,transparent 40%),
+  radial-gradient(ellipse at 76% 92%,rgba(220,218,235,.55) 0%,transparent 44%),
+  linear-gradient(135deg,#eeedf1 0%,#e8e7ed 52%,#eeebef 100%)!important;
+ background-attachment:fixed!important;
+}
+.app-shell{
+ background:rgba(255,255,255,.30)!important;
+ box-shadow:0 24px 70px rgba(65,58,83,.12),inset 0 1px 0 rgba(255,255,255,.88)!important;
+}
