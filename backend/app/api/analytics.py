@@ -29,6 +29,8 @@ def get_dashboard(db: Session = Depends(get_db)):
     orders = store.supplier_orders()
     liq = store.liquidation(db)
     manifests = store.manifests()
+    products = store.products(db)
+    payments = store.payments(db)
     exec_sum = generate_executive_summary(db)
 
     monthly_trend = []
@@ -56,6 +58,20 @@ def get_dashboard(db: Session = Depends(get_db)):
             units=("qty", "sum"),
         ).sort_values("revenue", ascending=False).head(8).round(2)
         category_split = records_clean(cs)
+
+    stock_category_split = []
+    if not stock.empty:
+        sc = stock.groupby("category", as_index=False).agg(stock_units=("stock_on_hand", "sum"), stock_value=("stock_value", "sum"), products=("product", "nunique")).sort_values("stock_value", ascending=False).head(10).round(2)
+        stock_category_split = records_clean(sc)
+
+    product_category_split = []
+    product_summary = {"total_products": 0, "total_categories": 0, "total_sold_qty": 0, "total_revenue": 0.0}
+    if not products.empty:
+        product_summary = {"total_products": int(products["product"].nunique()), "total_categories": int(products["category"].nunique()), "total_sold_qty": int(products["total_sold_qty"].sum()), "total_revenue": round(float(products["total_revenue"].sum()), 2)}
+        pc = products.groupby("category", as_index=False).agg(products=("product", "nunique"), sold_qty=("total_sold_qty", "sum"), revenue=("total_revenue", "sum")).sort_values("revenue", ascending=False).head(10).round(2)
+        product_category_split = records_clean(pc)
+
+    payment_summary = {"total_bills": int(len(payments)) if not payments.empty else 0, "total_amount": round(float(payments["amount_due"].sum()), 2) if not payments.empty else 0.0, "overdue_amount": round(float(payments[payments["due_bucket"] == "Overdue (Est.)"]["amount_due"].sum()), 2) if not payments.empty else 0.0, "unpaid_count": int((payments["payment_status"] == "Unpaid").sum()) if not payments.empty else 0}
 
     liquidation_buckets = []
     if not liq.empty:
@@ -86,6 +102,10 @@ def get_dashboard(db: Session = Depends(get_db)):
         "monthly_trend": monthly_trend,
         "store_split": store_split,
         "category_split": category_split,
+        "stock_category_split": stock_category_split,
+        "product_summary": product_summary,
+        "product_category_split": product_category_split,
+        "payment_summary": payment_summary,
         "liquidation_buckets": liquidation_buckets,
         "model_metrics": manifests.get("d4", {}),
         "pipeline_ready": bool(manifests.get("d4")),
