@@ -607,3 +607,18 @@ tr:last-child td {
   color: var(--rose);
   border-color: #fecaca;
 }
+
+/* Tab-level analytics overview */
+.tab-analytics{background:linear-gradient(135deg,#fff 0%,#fbf8f5 100%);border:1px solid #eadfd8;border-radius:14px;padding:20px;margin:0 0 18px;box-shadow:0 8px 24px rgba(84,45,56,.06)}
+.tab-analytics-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.tab-analytics-eyebrow{font-size:10px;font-weight:800;letter-spacing:.14em;color:#a78369}
+.tab-analytics-head h3{margin:4px 0 3px;font-size:18px;color:#542d38}
+.tab-analytics-head p{margin:0;color:#85766f;font-size:12px}
+.tab-analytics-live{font-size:11px;font-weight:700;color:#6f805c;background:#f0f4eb;padding:7px 10px;border-radius:999px;white-space:nowrap}
+.tab-analytics-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tab-chart-card{min-width:0;border:1px solid #eee5df;background:#fff;border-radius:11px;padding:13px 14px}
+.tab-chart-card h4{font-size:13px;color:#542d38;margin:0 0 3px}
+.tab-chart-card p{font-size:10.5px;color:#998a82;margin:0}
+.tab-chart{height:210px;width:100%;margin-top:8px}
+@media(max-width:1050px){.tab-analytics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.tab-analytics{padding:14px}.tab-analytics-grid{grid-template-columns:1fr}.tab-analytics-head{align-items:flex-start}.tab-chart{height:200px}}
