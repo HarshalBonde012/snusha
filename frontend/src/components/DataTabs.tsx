@@ -362,6 +362,12 @@ export function InwardPaymentsTab() {
 
       {subTab === 'inward' && (
         <div className="card">
+          <div className="kpi-grid" style={{ marginBottom: 16 }}>
+            <div className="kpi-card"><div className="kpi-label">Inward Records</div><div className="kpi-value">{fmtNum(iwData.rows?.length || 0)}</div></div>
+            <div className="kpi-card"><div className="kpi-label">Total Inward Cost</div><div className="kpi-value">{fmtINR((iwData.rows || []).reduce((sum: number, r: any) => sum + Number(r.total_cost || 0), 0))}</div></div>
+            <div className="kpi-card"><div className="kpi-label">Transfers</div><div className="kpi-value">{fmtNum(iwData.transfer_count || 0)}</div></div>
+            <div className="kpi-card"><div className="kpi-label">Charges</div><div className="kpi-value">{fmtNum(iwData.charge_count || 0)}</div></div>
+          </div>
           <div className="data-chart-grid">
             <section className="data-chart-card"><h3 className="data-chart-title">Inward Cost by Store</h3><div className="data-chart-wrap"><ResponsiveContainer width="100%" height="100%"><BarChart data={Object.values((iwData.rows||[]).reduce((a:any,r:any)=>{const k=r.store||'Unknown';a[k]=a[k]||{store:k,cost:0};a[k].cost+=Number(r.total_cost||0);return a;},{}))}><CartesianGrid stroke="#E9E0D9" vertical={false}/><XAxis dataKey="store" tick={{fill:'#DCC8C8',fontSize:10}}/><YAxis tick={{fill:'#DCC8C8',fontSize:10}}/><Tooltip {...chartTooltip}/><Bar dataKey="cost" name="Inward Cost" fill="#C49A7A" radius={[6,6,0,0]}/></BarChart></ResponsiveContainer></div></section>
             <section className="data-chart-card"><h3 className="data-chart-title">Inward Record Mix</h3><div className="data-chart-wrap"><ResponsiveContainer width="100%" height="100%"><PieChart><Pie data={[{name:'Transfers',value:Number(iwData.transfer_count||0)},{name:'Charges',value:Number(iwData.charge_count||0)},{name:'Merchandise',value:Math.max(0,(iwData.rows||[]).length-Number(iwData.transfer_count||0)-Number(iwData.charge_count||0))}]} dataKey="value" nameKey="name" innerRadius={48} outerRadius={78} paddingAngle={4}><Cell fill="#542D38"/><Cell fill="#B98572"/><Cell fill="#D7BDAA"/></Pie><Tooltip {...chartTooltip}/><Legend/></PieChart></ResponsiveContainer></div></section>
