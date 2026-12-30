@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Image as ImageIcon, MapPin, Building2, Edit3, Check, X } from 'lucide-react';
 import { apiGet, apiPatch, fmtINR, fmtNum } from '../api';
+import AnalyticsPanel from './AnalyticsPanel';
 
 export function SuppliersTab() {
   const [data, setData] = useState<any>({ rows: [], summary: {} });
@@ -54,6 +55,7 @@ export function SuppliersTab() {
         </div>
       </div>
 
+      <AnalyticsPanel title="Supplier performance insights" subtitle="Recommendation mix and supplier score comparison" mix={Object.entries((data.rows || []).reduce((a: any,r: any)=>{const k=r.recommendation||'Unknown';a[k]=(a[k]||0)+1;return a;},{})).map(([name,value])=>({name,value:Number(value)})) as any[]} bars={(data.rows || []).slice().sort((a:any,b:any)=>Number(b.supplier_score||0)-Number(a.supplier_score||0)).slice(0,8).map((r:any)=>({name:String(r.supplier||'').slice(0,16),value:Number(r.supplier_score||0)})) as any[]} mixLabel="Supplier recommendations" barLabel="Highest supplier scores" />
       <div className="card">
         <div className="card-header">
           <div>
@@ -159,8 +161,12 @@ export function ProductsTab() {
     load();
   };
 
+  const productMix = Object.values((data.rows || []).reduce((a: any,r: any)=>{const k=r.category||'Other';a[k] ||= {name:k,value:0};a[k].value+=1;return a;},{}));
+  const productBars = (data.rows || []).slice().sort((a:any,b:any)=>Number(b.total_sold_qty||0)-Number(a.total_sold_qty||0)).slice(0,8).map((p:any)=>({name:String(p.product||'').slice(0,16),value:Number(p.total_sold_qty||0)}));
+  const productRevenue = (data.rows || []).slice().sort((a:any,b:any)=>Number(b.selling_price||0)*Number(b.total_sold_qty||0)-Number(a.selling_price||0)*Number(a.total_sold_qty||0)).slice(0,8).map((p:any)=>({name:String(p.product||'').slice(0,16),value:Number(p.selling_price||0)*Number(p.total_sold_qty||0)}));
   return (
     <div>
+      <AnalyticsPanel title="Product catalogue insights" subtitle="Category mix, best-selling products and product revenue" mix={productMix as any[]} bars={productBars as any[]} trend={productRevenue as any[]} mixLabel="Products by category" barLabel="Top products by units sold" trendLabel="Top product revenue" currency />
       <div className="card" style={{ marginBottom: 16 }}>
         <div className="filter-bar" style={{ marginBottom: 0 }}>
           <input className="input" placeholder="Search product, supplier, city, theme..." value={search} onChange={(e) => setSearch(e.target.value)} style={{ minWidth: 260 }} />
