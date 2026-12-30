@@ -1591,3 +1591,45 @@ body{margin:0!important}
   linear-gradient(120deg,rgba(255,255,255,.12),transparent 42%,transparent 70%,rgba(255,255,255,.08))!important;
  opacity:.72!important;
 }
+
+
+/* APPLY THE SAME FADED GLOSSY IRIDESCENT TOP RIM TO EVERY PANEL TYPE */
+:where(
+ .card,.kpi-card,.overview-ref-metric,.overview-ref-summary,.product-card,
+ .table-wrap,.summary-banner,.step-card,
+ [class*="chart-card"],[class*="panel"],[class*="metric-card"],
+ [class*="stat-card"],[class*="summary-card"],[class*="widget-card"],
+ [class*="kpi"],[class*="data-card"],[class*="section-card"],
+ [class*="table-card"],[class*="insight-card"],[class*="action-card"],
+ [class*="forecast-card"],[class*="supplier-card"],[class*="product-card"]
+){
+ position:relative!important;
+ overflow:hidden;
+}
+:where(
+ .card,.kpi-card,.overview-ref-metric,.overview-ref-summary,.product-card,
+ .table-wrap,.summary-banner,.step-card,
+ [class*="chart-card"],[class*="panel"],[class*="metric-card"],
+ [class*="stat-card"],[class*="summary-card"],[class*="widget-card"],
+ [class*="kpi"],[class*="data-card"],[class*="section-card"],
+ [class*="table-card"],[class*="insight-card"],[class*="action-card"],
+ [class*="forecast-card"],[class*="supplier-card"],[class*="product-card"]
+)::before{
+ content:""!important;
+ position:absolute!important;
+ top:0!important;left:0!important;right:0!important;
+ height:2px!important;
+ border-radius:inherit!important;
+ background:linear-gradient(90deg,
+  rgba(167,139,250,.10) 0%,
+  rgba(167,139,250,.52) 18%,
+  rgba(125,211,252,.48) 36%,
+  rgba(110,231,183,.42) 54%,
+  rgba(253,224,155,.45) 72%,
+  rgba(249,168,212,.48) 88%,
+  rgba(196,181,253,.10) 100%)!important;
+ opacity:.62!important;
+ box-shadow:0 0 7px rgba(196,181,253,.16),0 1px 5px rgba(255,255,255,.75)!important;
+ pointer-events:none!important;
+ z-index:5!important;
+}
