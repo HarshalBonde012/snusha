@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { UploadCloud, Play, CheckCircle2, RefreshCw } from 'lucide-react';
 import { apiGet, apiPost, apiUpload, fmtINR, fmtNum } from '../api';
+import AnalyticsPanel from './AnalyticsPanel';
 
 export function PipelineTab({ onPipelineComplete }: { onPipelineComplete: () => void }) {
   const [status, setStatus] = useState<any>(null);
@@ -178,8 +179,13 @@ export function SalesTab() {
     apiGet(`/sales?${q.toString()}`).then(setData).catch(() => {});
   }, [storeFilter, category, search]);
 
+  const salesTrend = Object.values((data.rows || []).reduce((a: any,r: any)=>{const k=String(r.date||'Unknown').slice(0,7);a[k] ||= {name:k,value:0};a[k].value+=Number(r.revenue||0);return a;},{})).sort((x:any,y:any)=>x.name.localeCompare(y.name));
+  const salesMix = Object.values((data.rows || []).reduce((a: any,r: any)=>{const k=r.category||'Other';a[k] ||= {name:k,value:0};a[k].value+=Number(r.revenue||0);return a;},{}));
+  const salesBars = Object.values((data.rows || []).reduce((a: any,r: any)=>{const k=r.store||'Unknown';a[k] ||= {name:k,value:0};a[k].value+=Number(r.revenue||0);return a;},{})).sort((x:any,y:any)=>y.value-x.value).slice(0,7);
   return (
-    <div className="card">
+    <div>
+      <AnalyticsPanel title="Sales performance" subtitle="Revenue trend, category contribution and store comparison" trend={salesTrend as any[]} mix={salesMix as any[]} bars={salesBars as any[]} trendLabel="Revenue trend" mixLabel="Revenue by category" barLabel="Revenue by store" currency />
+      <div className="card">
       <div className="card-header">
         <div>
           <h3 className="card-title">Sales Ledger</h3>
@@ -228,6 +234,7 @@ export function SalesTab() {
             ))}
           </tbody>
         </table>
+      </div>
       </div>
     </div>
   );
